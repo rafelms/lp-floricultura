@@ -8,39 +8,111 @@ import { BotaoZap, Marca, Marcador, Seta, WhatsIcon, useVisto } from "./bits"
 /* --------------------------------------------------------------------------
  * Cabeçalho
  * ------------------------------------------------------------------------ */
+const LINKS = [
+  { id: "ocasioes", nome: "Ocasiões" },
+  { id: "flores", nome: "As flores" },
+  { id: "como-pedir", nome: "Como pedir" },
+  { id: "onde", nome: "Onde estamos" },
+]
+
+/**
+ * Rolagem suave até uma âncora, com aceleração e freio (easeInOutCubic) e
+ * duração proporcional à distância. Respeita "reduzir movimento" e desconta a
+ * altura do cabeçalho fixo. Qualquer gesto do usuário (roda, toque, tecla)
+ * interrompe a animação.
+ */
+function rolarAte(hash: string) {
+  const alvo = hash === "#topo" ? 0 : document.querySelector(hash)
+  if (alvo === null) return false
+  const cab = document.querySelector("header")?.offsetHeight ?? 0
+  const topo = typeof alvo === "number" ? 0 : alvo.getBoundingClientRect().top + window.scrollY - cab
+  const inicio = window.scrollY
+  const dist = Math.max(0, topo) - inicio
+  history.pushState(null, "", hash)
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(dist) < 2) {
+    window.scrollTo(0, inicio + dist)
+    return true
+  }
+  const dur = Math.min(1300, 520 + Math.sqrt(Math.abs(dist)) * 9)
+  const t0 = performance.now()
+  let raf = 0
+  const parar = () => {
+    cancelAnimationFrame(raf)
+    window.removeEventListener("wheel", parar)
+    window.removeEventListener("touchstart", parar)
+    window.removeEventListener("keydown", parar)
+  }
+  window.addEventListener("wheel", parar, { passive: true })
+  window.addEventListener("touchstart", parar, { passive: true })
+  window.addEventListener("keydown", parar)
+  const passo = (agora: number) => {
+    const t = Math.min(1, (agora - t0) / dur)
+    const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+    window.scrollTo(0, inicio + dist * e)
+    if (t < 1) raf = requestAnimationFrame(passo)
+    else parar()
+  }
+  raf = requestAnimationFrame(passo)
+  return true
+}
+
 export function Cabecalho() {
   const [rolou, setRolou] = React.useState(false)
+  const [atual, setAtual] = React.useState<string | null>(null)
   React.useEffect(() => {
-    const on = () => setRolou(window.scrollY > 24)
+    const on = () => {
+      setRolou(window.scrollY > 24)
+      // seção atual: a última cujo topo já passou do terço de cima da tela
+      let ativo: string | null = null
+      for (const l of LINKS) {
+        const el = document.getElementById(l.id)
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) ativo = l.id
+      }
+      const fim = document.getElementById("onde")
+      if (fim && fim.getBoundingClientRect().bottom < 0) ativo = null
+      setAtual(ativo)
+    }
     on()
     window.addEventListener("scroll", on, { passive: true })
     return () => window.removeEventListener("scroll", on)
   }, [])
+  const clique = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const hash = e.currentTarget.getAttribute("href")
+    if (!hash?.startsWith("#") || e.metaKey || e.ctrlKey || e.shiftKey) return
+    if (rolarAte(hash)) e.preventDefault()
+  }
   return (
     <header
       className={
-        "fixed inset-x-0 top-0 z-40 transition duration-300 " +
+        "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-organico " +
         (rolou ? "bg-papel/85 shadow-[0_1px_0_rgba(14,34,51,0.08)] backdrop-blur-md" : "")
       }
     >
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-[5vw] md:h-20">
-        <a href="#topo" className="flex items-center gap-2.5" aria-label={LOJA.nome + " — início"}>
+        <a href="#topo" onClick={clique} className="flex items-center gap-2.5 transition-opacity duration-300 hover:opacity-80" aria-label={LOJA.nome + " — início"}>
           <Marcador size={28} />
           <span className="font-script text-[34px] leading-none text-tinta [word-spacing:0.15em]">Flores &amp; Cia</span>
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-8 text-[14px] font-semibold text-tinta/75 lg:flex">
-          <a className="transition hover:text-azul" href="#ocasioes">Ocasiões</a>
-          <a className="transition hover:text-azul" href="#flores">As flores</a>
-          <a className="transition hover:text-azul" href="#como-pedir">Como pedir</a>
-          <a className="transition hover:text-azul" href="#onde">Onde estamos</a>
+        <nav aria-label="Principal" className="hidden items-center gap-8 text-[14px] font-semibold lg:flex">
+          {LINKS.map((l) => (
+            <a
+              key={l.id}
+              href={"#" + l.id}
+              onClick={clique}
+              aria-current={atual === l.id ? "location" : undefined}
+              className={"link-nav " + (atual === l.id ? "text-tinta" : "text-tinta/70")}
+            >
+              {l.nome}
+            </a>
+          ))}
         </nav>
         <a
           href={whatsappLink("Oi! Vim pelo site e queria fazer um pedido.")}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tinta/15 bg-papel px-4 text-[14px] font-semibold transition hover:border-azul hover:text-azul"
+          className="group/zap inline-flex min-h-11 items-center gap-2 rounded-full border border-tinta/15 bg-papel px-4 text-[14px] font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-500 ease-organico hover:-translate-y-px hover:border-azul/60 hover:bg-azul-nevoa hover:text-azul hover:shadow-[0_10px_24px_-14px_rgba(0,153,255,0.7)] active:translate-y-0 active:duration-150"
         >
-          <WhatsIcon className="size-4 text-azul" />
+          <WhatsIcon className="size-4 text-azul transition-transform duration-500 ease-organico group-hover/zap:-rotate-12 group-hover/zap:scale-110" />
           <span className="hidden sm:inline">Pedir no WhatsApp</span>
           <span className="sm:hidden">Pedir</span>
         </a>

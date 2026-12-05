@@ -82,9 +82,17 @@ export default function BouquetMini({ receita, label, className = "", offsetY = 
     wrap.addEventListener("pointerup", onUp)
     wrap.addEventListener("pointercancel", onUp)
 
+    // O laço roda enquanto o componente existe (ele só é montado com o painel
+    // aberto) e só desenha quando o canvas está na tela. Antes havia um
+    // IntersectionObserver que pausava o laço: como o painel abre a partir de
+    // altura zero (overflow escondido), às vezes ele dizia "fora da tela" e não
+    // avisava de novo, deixando o buquê parado no primeiro quadro.
+    const naTela = () => {
+      const r = wrap.getBoundingClientRect()
+      return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth && r.height > 0
+    }
     let raf = 0
     let running = false
-    let visible = true
     let last = performance.now()
     const born = last
     let time = 0
@@ -92,6 +100,7 @@ export default function BouquetMini({ receita, label, className = "", offsetY = 
       raf = requestAnimationFrame(frame)
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
+      if (!naTela()) return
       if (!reduced) time += dt
       spin += vel + (reduced || drag ? 0 : dt * 0.22)
       vel *= Math.exp(-dt * 4)
@@ -107,7 +116,7 @@ export default function BouquetMini({ receita, label, className = "", offsetY = 
       gfx.draw({ vp, model, offset: [0, offsetY], time, bloom, sway: reduced ? 0 : 1, eye })
     }
     const start = () => {
-      if (running || !visible || document.hidden) return
+      if (running || document.hidden) return
       running = true
       last = performance.now()
       raf = requestAnimationFrame(frame)
@@ -116,19 +125,12 @@ export default function BouquetMini({ receita, label, className = "", offsetY = 
       running = false
       cancelAnimationFrame(raf)
     }
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting
-      if (visible) start()
-      else stop()
-    })
-    io.observe(wrap)
     const onVis = () => (document.hidden ? stop() : start())
     document.addEventListener("visibilitychange", onVis)
     start()
 
     return () => {
       stop()
-      io.disconnect()
       ro.disconnect()
       document.removeEventListener("visibilitychange", onVis)
       wrap.removeEventListener("pointerdown", onDown)
