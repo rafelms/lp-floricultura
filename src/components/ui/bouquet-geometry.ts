@@ -212,12 +212,19 @@ const frame = (axis: V3) => {
 const GREEN = hex("#4E7A3A")
 const GREEN_D = hex("#2F5226")
 
-const rosa = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
+const ROSA_TONS: Record<string, [string, string, string]> = {
+  vermelha: ["#7E0A22", "#C8163A", "#E8436A"],
+  clara: ["#C9708A", "#F2B3C4", "#FCE4EB"],
+  branca: ["#D9CBB8", "#F6F0E6", "#FFFFFF"],
+}
+
+const rosa = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, tom = "vermelha") => {
+  const [cDeep, cMid, cTip] = ROSA_TONS[tom] ?? ROSA_TONS.vermelha
   const { up, dir } = frame(A)
   const n = 24
-  const deep = hex("#7E0A22")
-  const mid = hex("#C8163A")
-  const tip = hex("#E8436A")
+  const deep = hex(cDeep)
+  const mid = hex(cMid)
+  const tip = hex(cTip)
   for (let k = 0; k < n; k++) {
     const f = k / (n - 1)
     const th = k * 2.39996 + (r() - 0.5) * 0.2
@@ -249,7 +256,7 @@ const rosa = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
   }
 }
 
-const lirio = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
+const lirio = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, _tom?: string) => {
   const { up, dir } = frame(A)
   const throat = hex("#C93C6B")
   const white = hex("#FFF3F6")
@@ -289,7 +296,7 @@ const lirio = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
   }
 }
 
-const girassol = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
+const girassol = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, _tom?: string) => {
   const { up, e1, e2, dir } = frame(A)
   const R = 0.25
   const c0 = hex("#2A170B")
@@ -333,7 +340,15 @@ const girassol = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
   }
 }
 
-const gerbera = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
+const GERBERA_TONS: Record<string, [string, string]> = {
+  rosa: ["#D63262", "#F7729B"],
+  laranja: ["#E2551B", "#FA9A55"],
+  amarela: ["#E7A800", "#FFD84D"],
+  vermelha: ["#B5121B", "#E8453C"],
+}
+
+const gerbera = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, tom = "rosa") => {
+  const [gIn, gOut] = GERBERA_TONS[tom] ?? GERBERA_TONS.rosa
   const { up, e1, e2, dir } = frame(A)
   const R = 0.075
   m.surface(5, 18, (u, v) => {
@@ -341,7 +356,7 @@ const gerbera = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
     const p = add(add(H, mul(up, 0.025 * (1 - u * u))), add(mul(e1, Math.cos(a) * u * R), mul(e2, Math.sin(a) * u * R)))
     return { p, c: lerp3(hex("#1F2A12"), hex("#5B4A16"), u) }
   }, x)
-  const outer = { i: hex("#D63262"), o: hex("#F7729B") }
+  const outer = { i: hex(gIn), o: hex(gOut) }
   const inner = { i: hex("#F2C14E"), o: hex("#F59AB4") }
   for (let k = 0; k < 18; k++) {
     const out = dir((k / 18) * Math.PI * 2)
@@ -377,11 +392,19 @@ const gerbera = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
   }
 }
 
-const tulipa = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
+const TULIPA_TONS: Record<string, [string, string, string]> = {
+  lilas: ["#4A2A8E", "#8E63D6", "#C9B0F5"],
+  rosa: ["#9C1B4E", "#E35D8F", "#F7B6CF"],
+  branca: ["#BDB49C", "#F3EFE4", "#FFFFFF"],
+  amarela: ["#C98A00", "#F5C518", "#FFE680"],
+}
+
+const tulipa = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, tom = "lilas") => {
+  const [tBase, tMid, tTip] = TULIPA_TONS[tom] ?? TULIPA_TONS.lilas
   const { up, dir } = frame(A)
-  const base = hex("#4A2A8E")
-  const mid = hex("#8E63D6")
-  const tip = hex("#C9B0F5")
+  const base = hex(tBase)
+  const mid = hex(tMid)
+  const tip = hex(tTip)
   for (let k = 0; k < 6; k++) {
     const outer = k % 2 === 0
     const out = dir((k / 6) * Math.PI * 2)
@@ -405,7 +428,7 @@ const tulipa = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
   }, x)
 }
 
-const astromelia = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => {
+const astromelia = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, _tom?: string) => {
   const { up, dir } = frame(A)
   const florets = 3
   for (let f = 0; f < florets; f++) {
@@ -455,14 +478,32 @@ const TIE: V3 = [0, -1.55, 0]
 
 export const HEART: V3 = [0, -0.25, 0]
 
-type Spec = {
-  id: number
-  head: V3
-  axis: V3
-  build: (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number) => void
-  hitR: number
-  /** as cabeças são modeladas em escala "botânica"; aqui ganham presença */
-  scale: number
+export type TipoFlor = "rosa" | "lirio" | "girassol" | "gerbera" | "tulipa" | "astromelia"
+
+type Builder = (m: Mesh, H: V3, A: V3, x: Ctx, r: () => number, tom?: string) => void
+
+/**
+ * Por tipo: quem modela, o raio de toque e a escala. As cabeças são modeladas
+ * em escala "botânica"; a escala dá presença a elas dentro do buquê.
+ */
+const TIPOS: Record<TipoFlor, { build: Builder; hitR: number; scale: number }> = {
+  rosa: { build: rosa, hitR: 0.36, scale: 1.75 },
+  lirio: { build: lirio, hitR: 0.5, scale: 1.45 },
+  girassol: { build: girassol, hitR: 0.5, scale: 1.6 },
+  gerbera: { build: gerbera, hitR: 0.38, scale: 1.6 },
+  tulipa: { build: tulipa, hitR: 0.3, scale: 1.65 },
+  astromelia: { build: astromelia, hitR: 0.36, scale: 1.6 },
+}
+
+export type Cabeca = { id: number; tipo: TipoFlor; tom?: string; escala?: number; head: V3; axis: V3 }
+
+export type Receita = {
+  cabecas: Cabeca[]
+  /** ramos de gipsófila nos vãos */
+  gipsofila: number
+  /** id usado pelos ramos de gipsófila (foco/hover) */
+  gipsofilaId?: number
+  seed?: number
 }
 
 /** Escala uniforme, em torno de C, dos vértices escritos a partir de `from`. */
@@ -471,20 +512,48 @@ const scaleFrom = (m: Mesh, from: number, C: V3, k: number) => {
     for (let a = 0; a < 3; a++) m.v[i + a] = C[a] + (m.v[i + a] - C[a]) * k
 }
 
-const SPECS: Spec[] = [
-  { id: 0, head: [0.05, 0.78, 0.18], axis: [0.05, 1, 0.35], build: rosa, hitR: 0.36, scale: 1.75 },
-  { id: 1, head: [-0.82, 0.5, -0.15], axis: [-0.75, 0.75, 0.05], build: lirio, hitR: 0.5, scale: 1.45 },
-  { id: 2, head: [0.62, 0.72, -0.48], axis: [0.45, 0.8, 0.15], build: girassol, hitR: 0.5, scale: 1.6 },
-  { id: 3, head: [0.82, 0.28, 0.55], axis: [0.6, 0.55, 0.65], build: gerbera, hitR: 0.38, scale: 1.6 },
-  { id: 4, head: [-0.5, 0.28, 0.72], axis: [-0.35, 0.85, 0.35], build: tulipa, hitR: 0.3, scale: 1.65 },
-  { id: 5, head: [-0.2, 0.92, -0.72], axis: [-0.15, 0.85, -0.5], build: astromelia, hitR: 0.36, scale: 1.6 },
-]
+/** O buquê do hero: uma flor de cada, arrumada à mão. */
+export const RECEITA_COMPLETA: Receita = {
+  cabecas: [
+    { id: 0, tipo: "rosa", head: [0.05, 0.78, 0.18], axis: [0.05, 1, 0.35] },
+    { id: 1, tipo: "lirio", head: [-0.82, 0.5, -0.15], axis: [-0.75, 0.75, 0.05] },
+    { id: 2, tipo: "girassol", head: [0.62, 0.72, -0.48], axis: [0.45, 0.8, 0.15] },
+    { id: 3, tipo: "gerbera", head: [0.82, 0.28, 0.55], axis: [0.6, 0.55, 0.65] },
+    { id: 4, tipo: "tulipa", head: [-0.5, 0.28, 0.72], axis: [-0.35, 0.85, 0.35] },
+    { id: 5, tipo: "astromelia", head: [-0.2, 0.92, -0.72], axis: [-0.15, 0.85, -0.5] },
+  ],
+  gipsofila: 7,
+  gipsofilaId: 6,
+}
 
-export const buildBouquet = (seed = 11) => {
+/**
+ * Monta uma receita a partir de uma lista de flores: a primeira vai no alto,
+ * no meio; as demais formam uma coroa em volta, alternando altura, como uma
+ * florista faria. A ordem da lista é a ordem de importância.
+ */
+export const receita = (flores: { tipo: TipoFlor; tom?: string; escala?: number }[], gipsofila = 0, seed = 3): Receita => {
   const r = rng(seed)
+  const n = flores.length
+  const coroa = n - 1
+  const cabecas: Cabeca[] = flores.map((f, i) => {
+    if (i === 0) return { id: 0, ...f, head: [0.02, 0.86, 0.12], axis: [0.03, 1, 0.3] }
+    const a = ((i - 1) / Math.max(1, coroa)) * Math.PI * 2 + 0.5 + (r() - 0.5) * 0.25
+    const alto = (i % 2 === 0 ? 0.6 : 0.4) + (r() - 0.5) * 0.08
+    const raio = (coroa > 4 ? 0.74 : 0.66) + (r() - 0.5) * 0.08
+    const x = Math.cos(a) * raio
+    const z = Math.sin(a) * raio
+    return { id: i, ...f, head: [x, alto, z], axis: [x * 0.95, 0.85, z * 0.95] }
+  })
+  return { cabecas, gipsofila, gipsofilaId: n, seed }
+}
+
+export const buildBouquet = (rec: Receita = RECEITA_COMPLETA) => {
+  const SPECS = rec.cabecas
+  const r = rng(rec.seed ?? 11)
   const m = new Mesh()
   const hits: Hit[] = []
-  const nFlowers = 7
+  const gId = rec.gipsofilaId ?? SPECS.length
+  const nFlowers = Math.max(SPECS.length + (rec.gipsofila ? 1 : 0), 1)
   const stagger = (id: number) => id / nFlowers
 
   const stemPts = (head: V3, k: number, bottomJitter: number) => {
@@ -508,23 +577,25 @@ export const buildBouquet = (seed = 11) => {
   SPECS.forEach((sp, k) => {
     const A = norm(sp.axis)
     const base = sub(sp.head, mul(A, 0.1))
-    m.tube(stemPts(base, k, 0.1), () => (sp.id === 2 ? 0.028 : 0.02), stemCol,
+    const t = TIPOS[sp.tipo]
+    m.tube(stemPts(base, k, 0.1), () => (sp.tipo === "girassol" ? 0.028 : 0.02), stemCol,
       { id: sp.id, stagger: stagger(sp.id), piv: TIE, kind: 1, phase: 0 }, 6)
     const from = m.v.length
-    sp.build(m, sp.head, A, { id: sp.id, stagger: stagger(sp.id), piv: sp.head, kind: 0, phase: 0 }, r)
-    scaleFrom(m, from, sp.head, sp.scale)
-    hits.push({ id: sp.id, p: sp.head, r: sp.hitR * sp.scale })
+    t.build(m, sp.head, A, { id: sp.id, stagger: stagger(sp.id), piv: sp.head, kind: 0, phase: 0 }, r, sp.tom)
+    const esc = t.scale * (sp.escala ?? 1)
+    scaleFrom(m, from, sp.head, esc)
+    hits.push({ id: sp.id, p: sp.head, r: t.hitR * esc })
   })
 
   // gipsófila: ramos espalhados nos vãos do buquê
-  const gyps = 7
+  const gyps = rec.gipsofila
   const white = hex("#FFFFFF")
   const cream = hex("#F3EEDC")
   for (let g = 0; g < gyps; g++) {
     const ang = (g / gyps) * Math.PI * 2 + 0.35
     const rad = 0.95 + r() * 0.3
     const B: V3 = [Math.cos(ang) * rad, 0.05 + r() * 0.65, Math.sin(ang) * rad]
-    const x: Ctx = { id: 6, stagger: stagger(6) + g * 0.01, piv: B, kind: 0, phase: r() * 6 }
+    const x: Ctx = { id: gId, stagger: stagger(gId) + g * 0.01, piv: B, kind: 0, phase: r() * 6 }
     m.tube(stemPts(B, g + 10, 0.13), () => 0.009, stemCol, { ...x, piv: TIE, kind: 1 }, 4)
     const out = norm([B[0], 0.9, B[2]])
     for (let b = 0; b < 5; b++) {
@@ -539,7 +610,7 @@ export const buildBouquet = (seed = 11) => {
         m.sphere(c, 0.034 + r() * 0.016, r() > 0.3 ? white : cream, x, 4, 6)
       }
     }
-    hits.push({ id: 6, p: add(B, mul(out, 0.24)), r: 0.3 })
+    hits.push({ id: gId, p: add(B, mul(out, 0.24)), r: 0.3 })
   }
 
   // folhagem em volta da borda do embrulho
