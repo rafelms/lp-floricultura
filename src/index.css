@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * Tokens em três camadas:
+ *   primitivos  → as três cores da marca e seus tons
+ *   semânticos  → papel, tinta, destaque (o que cada cor faz)
+ *   componentes → usados direto nas classes (bg-papel, text-tinta…)
+ */
+@theme {
+  /* primitivos */
+  --color-azul: #0099ff;
+  --color-azul-escuro: #0072c2;
+  --color-azul-nevoa: #eef6ff;
+  --color-azul-ceu: #d6ecff;
+  --color-lima: #e0f354;
+  --color-lima-escuro: #b9cc2e;
+  --color-papel: #fdfdfe;
+  --color-papel-quente: #f7f6f1;
+  --color-tinta: #0e2233;
+  --color-tinta-suave: #4a5a68;
+
+  /* tipografia */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Birthstone", "Rouge Script", cursive;
+  --font-bilhete: "Rouge Script", "Birthstone", cursive;
+  --font-round: "Quicksand", "Manrope", sans-serif;
+  --font-label: "Montserrat", "Manrope", sans-serif;
+
+  --ease-organico: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-papel font-sans text-tinta;
+  }
+  ::selection {
+    background: var(--color-lima);
+    color: var(--color-tinta);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* grão de papel, estático, por cima de tudo */
+.grao::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* com uma flor em destaque, o texto do quadro dá licença */
+.quadro > * {
+  transition: filter 0.4s var(--ease-organico);
+}
+[data-focus="1"] .quadro > *:not(.manter) {
+  filter: opacity(0.16) blur(1.5px);
+}
+
+/* traço de marca-texto desenhado à mão */
+.marca {
+  position: relative;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.marca > svg {
+  position: absolute;
+  left: -4%;
+  bottom: 0.02em;
+  width: 108%;
+  height: 0.55em;
+  z-index: -1;
+  overflow: visible;
+}
+.marca path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--ease-organico) 0.25s;
+}
+.visto .marca path,
+.marca.visto path {
+  stroke-dashoffset: 0;
+}
+
+/* entrada das seções comuns */
+.surge {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease-organico),
+    transform 0.9s var(--ease-organico);
+  transition-delay: var(--atraso, 0s);
+}
+.surge.visto {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.faixa {
+  animation: faixa 38s linear infinite;
+}
+
+@keyframes respira {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surge {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marca path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .faixa {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
