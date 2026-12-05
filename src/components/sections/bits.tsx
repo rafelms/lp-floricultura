@@ -103,7 +103,7 @@ export function BotaoZap({
       target="_blank"
       rel="noreferrer"
       className={
-        "group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 py-3 font-round text-[15px] font-semibold transition duration-200 ease-organico active:translate-y-px " +
+        "group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-semibold transition duration-200 ease-organico active:translate-y-px " +
         estilos +
         " " +
         className

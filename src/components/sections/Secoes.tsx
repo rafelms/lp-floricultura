@@ -24,9 +24,9 @@ export function Cabecalho() {
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-[5vw] md:h-20">
         <a href="#topo" className="flex items-center gap-2.5" aria-label={LOJA.nome + " — início"}>
           <Marcador size={28} />
-          <span className="font-script text-[34px] leading-none text-tinta">Flores &amp; Cia</span>
+          <span className="font-script text-[34px] leading-none text-tinta [word-spacing:0.15em]">Flores &amp; Cia</span>
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-8 font-round text-[14px] font-semibold text-tinta/75 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-8 text-[14px] font-semibold text-tinta/75 lg:flex">
           <a className="transition hover:text-azul" href="#ocasioes">Ocasiões</a>
           <a className="transition hover:text-azul" href="#flores">As flores</a>
           <a className="transition hover:text-azul" href="#como-pedir">Como pedir</a>
@@ -36,7 +36,7 @@ export function Cabecalho() {
           href={whatsappLink("Oi! Vim pelo site e queria fazer um pedido.")}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tinta/15 bg-papel px-4 font-round text-[14px] font-semibold transition hover:border-azul hover:text-azul"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tinta/15 bg-papel px-4 text-[14px] font-semibold transition hover:border-azul hover:text-azul"
         >
           <WhatsIcon className="size-4 text-azul" />
           <span className="hidden sm:inline">Pedir no WhatsApp</span>
@@ -86,8 +86,8 @@ export function Ocasioes() {
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-end">
           <div className="surge">
-            <p className="font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave">Para quem é?</p>
-            <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-light leading-[1.02] tracking-[-0.02em]">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave">Para quem é?</p>
+            <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]">
               Todo buquê começa <br className="hidden md:block" />
               com <Marca>uma pessoa</Marca>
             </h2>
@@ -115,10 +115,10 @@ export function Ocasioes() {
                 </span>
                 <h3 className="mt-6 font-script text-[46px] leading-none text-tinta">{o.titulo}</h3>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-tinta-suave">{o.texto}</p>
-                <p className="mt-6 border-t border-dashed border-tinta/15 pt-4 font-round text-[13px] font-semibold text-tinta/80">
+                <p className="mt-6 border-t border-dashed border-tinta/15 pt-4 text-[13px] font-semibold text-tinta/80">
                   Sugestão: {o.combo}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-2 font-round text-[14px] font-bold text-azul">
+                <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-bold text-azul">
                   Pedir esse <Seta className="h-4 w-8 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </a>
@@ -140,8 +140,8 @@ export function Flores() {
     <section ref={ref} id="flores" className="relative px-[5vw] py-24 md:py-36">
       <div className="mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="surge lg:sticky lg:top-32 lg:self-start">
-          <p className="font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave">O que cada uma diz</p>
-          <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-light leading-[1.02] tracking-[-0.02em]">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave">O que cada uma diz</p>
+          <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]">
             Flor também <br />
             <span className="font-script text-[1.5em] leading-[0.7] text-azul">fala</span>
           </h2>
@@ -149,7 +149,7 @@ export function Flores() {
             Não precisa decorar nada: é só dizer para quem é e a gente traduz. Mas, se quiser
             escolher com intenção, aqui vai o significado de cada uma.
           </p>
-          <p className="mt-8 flex items-center gap-3 font-bilhete text-[28px] text-azul">
+          <p className="mt-8 flex items-center gap-3 font-script text-[28px] text-azul">
             <PenLine className="size-5" /> a gente escreve o cartão pra você
           </p>
         </div>
@@ -165,12 +165,12 @@ export function Flores() {
                   aria-expanded={on}
                   className="group flex w-full cursor-pointer items-center gap-5 py-5 text-left"
                 >
-                  <span className="w-7 font-label text-[11px] tracking-[0.2em] text-tinta-suave">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="w-7 text-[11px] tracking-[0.2em] text-tinta-suave">{String(i + 1).padStart(2, "0")}</span>
                   <span className="size-3.5 rounded-full ring-1 ring-black/10 transition group-hover:scale-125" style={{ background: f.cor }} />
                   <span className={"font-script text-[44px] leading-none transition md:text-[52px] " + (on ? "text-azul" : "text-tinta group-hover:text-azul")}>
                     {f.nome}
                   </span>
-                  <span className="ml-auto hidden font-label text-[10px] uppercase tracking-[0.2em] text-tinta-suave italic sm:block">{f.cientifico}</span>
+                  <span className="ml-auto hidden text-[10px] uppercase tracking-[0.2em] text-tinta-suave italic sm:block">{f.cientifico}</span>
                   <span className={"grid size-8 shrink-0 place-items-center rounded-full border border-tinta/15 text-[18px] transition " + (on ? "rotate-45 bg-lima" : "")}>+</span>
                 </button>
                 <div className="grid transition-[grid-template-rows] duration-500 ease-organico" style={{ gridTemplateRows: on ? "1fr" : "0fr" }}>
@@ -178,12 +178,12 @@ export function Flores() {
                     <div className="grid gap-5 pb-7 pl-12 sm:grid-cols-[1.4fr_1fr]">
                       <p className="text-[16px] leading-relaxed">{f.significado}</p>
                       <div className="space-y-3 text-[14px]">
-                        <p><span className="block font-label text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Combina com</span>{f.idealPara}</p>
+                        <p><span className="block text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Combina com</span>{f.idealPara}</p>
                         <a
                           href={whatsappLink("Oi! Quero um buquê com " + f.nome.toLowerCase() + ".")}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex min-h-10 items-center gap-2 rounded-full bg-azul-nevoa px-4 font-round font-semibold text-azul-escuro transition hover:bg-lima hover:text-tinta"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-full bg-azul-nevoa px-4 font-semibold text-azul-escuro transition hover:bg-lima hover:text-tinta"
                         >
                           <WhatsIcon className="size-4" /> Quero com {f.nome.toLowerCase()}
                         </a>
@@ -221,8 +221,8 @@ export function ComoPedir() {
       </svg>
       <div className="relative mx-auto max-w-[1200px]">
         <div className="surge max-w-[640px]">
-          <p className="font-label text-[11px] uppercase tracking-[0.28em] text-white/75">Como pedir</p>
-          <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-light leading-[1.02] tracking-[-0.02em]">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-white/75">Como pedir</p>
+          <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]">
             Simples como mandar <br className="hidden md:block" />
             uma <span className="font-script text-[1.5em] leading-[0.6] text-lima">mensagem</span>
           </h2>
@@ -237,7 +237,7 @@ export function ComoPedir() {
             <li key={p.titulo} className="surge relative" style={{ "--atraso": i * 0.12 + "s" } as React.CSSProperties}>
               <span className="relative grid size-14 place-items-center rounded-full bg-lima text-tinta">
                 <p.icone className="size-6" />
-                <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-papel font-label text-[11px] font-bold text-azul">{i + 1}</span>
+                <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-papel text-[11px] font-bold text-azul">{i + 1}</span>
               </span>
               <h3 className="mt-6 font-script text-[48px] leading-none">{p.titulo}</h3>
               <p className="mt-3 max-w-[34ch] text-[16px] leading-relaxed text-white/85">{p.texto}</p>
@@ -249,7 +249,7 @@ export function ComoPedir() {
           <BotaoZap href={whatsappLink("Oi! Quero fazer um pedido de buquê.")}>
             <WhatsIcon /> Começar meu pedido
           </BotaoZap>
-          <span className="flex items-center gap-2 font-round text-[14px] font-semibold text-white/80">
+          <span className="flex items-center gap-2 text-[14px] font-semibold text-white/80">
             <Clock className="size-4 text-lima" /> Resposta rapidinha no horário de atendimento
           </span>
         </div>
@@ -274,8 +274,8 @@ export function Bilhetes() {
     <section ref={ref} className="relative bg-papel-quente px-[5vw] py-24 md:py-36">
       <div className="mx-auto max-w-[1200px]">
         <div className="surge mx-auto max-w-[680px] text-center">
-          <p className="font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave">O cartão</p>
-          <h2 className="mt-4 text-[clamp(32px,4.2vw,58px)] font-light leading-[1.04] tracking-[-0.02em]">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave">O cartão</p>
+          <h2 className="mt-4 text-[clamp(32px,4.2vw,58px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]">
             Não sabe o que escrever? <br />
             <span className="font-script text-[1.45em] leading-[0.7] text-azul">a gente ajuda</span>
           </h2>
@@ -297,13 +297,13 @@ export function Bilhetes() {
                 }
               >
                 <span aria-hidden className="absolute -top-2.5 left-6 h-5 w-14 -rotate-[4deg] rounded-[2px] bg-white/70 shadow-sm" />
-                <figcaption className="font-label text-[10px] uppercase tracking-[0.24em] text-tinta-suave">{b.para}</figcaption>
-                <blockquote className="mt-4 font-bilhete text-[30px] leading-[1.15] text-tinta">{b.texto}</blockquote>
+                <figcaption className="text-[10px] uppercase tracking-[0.24em] text-tinta-suave">{b.para}</figcaption>
+                <blockquote className="mt-4 font-script text-[30px] leading-[1.15] text-tinta">{b.texto}</blockquote>
                 <a
                   href={whatsappLink('Oi! Quero um buquê com este cartão: "' + b.texto + '"')}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-auto inline-flex min-h-10 items-center gap-2 pt-6 font-round text-[13px] font-bold text-azul-escuro underline-offset-4 hover:underline"
+                  className="mt-auto inline-flex min-h-10 items-center gap-2 pt-6 text-[13px] font-bold text-azul-escuro underline-offset-4 hover:underline"
                 >
                   Usar essa mensagem →
                 </a>
@@ -325,8 +325,8 @@ export function Onde() {
     <section ref={ref} id="onde" className="relative px-[5vw] py-24 md:py-36">
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
         <div className="surge">
-          <p className="font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave">Onde estamos</p>
-          <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-light leading-[1.02] tracking-[-0.02em]">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave">Onde estamos</p>
+          <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]">
             Pertinho de você, <br />
             em <Marca>Taquaralto</Marca>
           </h2>
@@ -364,7 +364,7 @@ export function Onde() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <p className="absolute -bottom-8 left-6 rotate-[-3deg] font-bilhete text-[30px] text-azul">passa aqui pra ver as flores do dia!</p>
+          <p className="absolute -bottom-8 left-6 rotate-[-3deg] font-script text-[30px] text-azul">passa aqui pra ver as flores do dia!</p>
         </div>
       </div>
     </section>
@@ -380,7 +380,7 @@ export function Final() {
     <section ref={ref} className="relative overflow-hidden bg-lima px-[5vw] py-24 md:py-32">
       <div className="surge mx-auto max-w-[900px] text-center">
         <div className="flex justify-center"><Marcador size={44} cor="#0E2233" miolo="#0099FF" /></div>
-        <h2 className="mx-auto mt-6 max-w-[18ch] text-balance text-[clamp(36px,5.6vw,80px)] font-light leading-[1] tracking-[-0.025em]">
+        <h2 className="mx-auto mt-6 max-w-[18ch] text-balance text-[clamp(36px,5.6vw,80px)] font-titulo font-normal leading-[1.1] tracking-[-0.025em]">
           Alguém aí merece <span className="font-script text-[1.45em] leading-[0.6] text-azul-escuro">flores</span> hoje.
         </h2>
         <p className="mx-auto mt-6 max-w-[42ch] text-[17px] leading-relaxed text-tinta/75">
@@ -403,7 +403,7 @@ export function Rodape() {
         <div>
           <div className="flex items-center gap-2.5">
             <Marcador size={28} cor="#FDFDFE" />
-            <span className="font-script text-[38px] leading-none text-white">Flores &amp; Cia</span>
+            <span className="font-script text-[38px] leading-none text-white [word-spacing:0.15em]">Flores &amp; Cia</span>
           </div>
           <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-white/65">
             Floricultura em Palmas — TO. Buquês montados à mão para os momentos que importam.
@@ -417,7 +417,7 @@ export function Rodape() {
           </a>
         </div>
       </div>
-      <p className="mx-auto mt-10 max-w-[1200px] border-t border-white/10 pt-6 font-label text-[10px] uppercase tracking-[0.24em] text-white/40">
+      <p className="mx-auto mt-10 max-w-[1200px] border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.24em] text-white/40">
         © {new Date().getFullYear()} {LOJA.nome}
       </p>
     </footer>

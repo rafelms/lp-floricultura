@@ -36,11 +36,11 @@ export default function Hero() {
           {/* =========================== 0 · capa =========================== */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute left-[6vw] right-[6vw] top-[13svh] md:right-auto md:top-1/2 md:w-[46vw] md:max-w-[640px] md:-translate-y-[46%]">
-              <p {...sc(0, "rise", 0)} className="mb-5 flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
+              <p {...sc(0, "rise", 0)} className="mb-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
                 <span className="inline-block size-1.5 rounded-full bg-azul" />
                 Floricultura em {LOJA.cidade}
               </p>
-              <h1 className="text-balance font-sans text-[clamp(34px,4.5vw,68px)] font-light leading-[1.02] tracking-[-0.02em]">
+              <h1 className="text-balance font-titulo text-[clamp(40px,5.4vw,84px)] font-normal leading-[1.08] tracking-[-0.02em]">
                 <span {...sc(0, "clip", 0.05)} className="block" style={{ opacity: 0 }}>
                   Tem coisa que a gente
                 </span>
@@ -64,7 +64,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => jump(1)}
-                  className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-4 font-round text-[15px] font-semibold text-tinta/80 transition hover:text-azul"
+                  className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-tinta/80 transition hover:text-azul"
                 >
                   Conhecer as flores <ArrowDown className="size-4" />
                 </button>
@@ -82,7 +82,7 @@ export default function Hero() {
             </div>
             <p
               {...sc(0, "fade", 0.8)}
-              className="absolute bottom-[4svh] right-[8vw] hidden items-center gap-2 font-bilhete text-[26px] text-azul md:flex"
+              className="absolute bottom-[4svh] right-[8vw] hidden items-center gap-2 font-script text-[26px] text-azul md:flex"
               style={{ opacity: 0 }}
             >
               <Seta className="h-8 w-14 -scale-x-100 rotate-[200deg]" />
@@ -93,10 +93,10 @@ export default function Hero() {
           {/* ======================== 1 · as sete flores ===================== */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute left-[6vw] top-[11svh] max-w-[30ch] md:top-[14svh]">
-              <p {...sc(1, "rise", 0)} className="font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
+              <p {...sc(1, "rise", 0)} className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
                 <span className="text-azul">02</span> — Um de cada
               </p>
-              <h2 {...sc(1, "clip", 0.1)} className="mt-3 text-[clamp(28px,3.4vw,50px)] font-light leading-[1.05] tracking-[-0.015em]" style={{ opacity: 0 }}>
+              <h2 {...sc(1, "clip", 0.1)} className="mt-3 text-[clamp(28px,3.4vw,50px)] font-titulo font-normal leading-[1.1] tracking-[-0.015em]" style={{ opacity: 0 }}>
                 Sete flores,
                 <br />
                 sete jeitos de <span className="font-script text-[1.4em] leading-[0.6] text-azul">dizer</span>
@@ -120,7 +120,7 @@ export default function Hero() {
                     onFocus={() => focus(f.id)}
                     onBlur={() => focus(null)}
                     onClick={() => focus(f.id)}
-                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-tinta/15 bg-papel/85 px-4 py-2 font-round text-[14px] font-semibold text-tinta backdrop-blur-[2px] transition hover:border-tinta/40"
+                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-tinta/15 bg-papel/85 px-4 py-2 text-[14px] font-semibold text-tinta backdrop-blur-[2px] transition hover:border-tinta/40"
                   >
                     <span className="size-2.5 rounded-full ring-1 ring-black/10" style={{ background: f.cor }} />
                     {f.nome}
@@ -133,10 +133,10 @@ export default function Hero() {
           {/* ========================= 2 · feito à mão ======================== */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute inset-x-[6vw] bottom-[6svh] md:bottom-auto md:left-auto md:right-[9vw] md:top-1/2 md:w-[38vw] md:max-w-[520px] md:-translate-y-1/2">
-              <p {...sc(2, "rise", 0)} className="font-label text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
+              <p {...sc(2, "rise", 0)} className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
                 <span className="text-azul">03</span> — Sem pressa
               </p>
-              <h2 {...sc(2, "clip", 0.1)} className="mt-3 text-[clamp(30px,3.8vw,56px)] font-light leading-[1.04] tracking-[-0.015em]" style={{ opacity: 0 }}>
+              <h2 {...sc(2, "clip", 0.1)} className="mt-3 text-[clamp(30px,3.8vw,56px)] font-titulo font-normal leading-[1.1] tracking-[-0.015em]" style={{ opacity: 0 }}>
                 Montado à mão,
                 <br />
                 <Marca className="visto">na hora</Marca> do seu pedido
@@ -145,7 +145,7 @@ export default function Hero() {
                 Nada de buquê pronto esperando na vitrine. A gente escolhe flor por flor,
                 ajeita o papel, dá o laço e manda uma foto antes de sair para a entrega.
               </p>
-              <ul {...sc(2, "rise", 0.4)} className="mt-6 hidden gap-6 font-round text-[14px] font-semibold md:flex" style={{ opacity: 0 }}>
+              <ul {...sc(2, "rise", 0.4)} className="mt-6 hidden gap-6 text-[14px] font-semibold md:flex" style={{ opacity: 0 }}>
                 <li className="flex items-center gap-2"><Truck className="size-4 text-azul" /> Entrega em toda a região</li>
                 <li className="flex items-center gap-2"><PenLine className="size-4 text-azul" /> Cartão escrito à mão</li>
               </ul>
@@ -155,10 +155,10 @@ export default function Hero() {
           {/* ============================ 3 · convite ========================= */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute inset-x-[6vw] bottom-[7svh] text-center">
-              <p {...sc(3, "fade", 0)} className="font-bilhete text-[clamp(26px,2.6vw,36px)] text-azul" style={{ opacity: 0 }}>
+              <p {...sc(3, "fade", 0)} className="font-script text-[clamp(26px,2.6vw,36px)] text-azul" style={{ opacity: 0 }}>
                 e aí…
               </p>
-              <h2 {...sc(3, "clip", 0.1)} className="mx-auto max-w-[20ch] text-balance text-[clamp(30px,4.4vw,64px)] font-light leading-[1.04] tracking-[-0.02em]" style={{ opacity: 0 }}>
+              <h2 {...sc(3, "clip", 0.1)} className="mx-auto max-w-[20ch] text-balance text-[clamp(30px,4.4vw,64px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]" style={{ opacity: 0 }}>
                 Quem você vai fazer <Marca className="visto">sorrir</Marca> hoje?
               </h2>
               <div {...sc(3, "rise", 0.35)} className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3" style={{ opacity: 0 }}>
@@ -166,7 +166,7 @@ export default function Hero() {
                   <WhatsIcon />
                   Falar com a floricultura
                 </BotaoZap>
-                <span className="inline-flex items-center gap-1.5 font-round text-[14px] font-semibold text-tinta-suave">
+                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tinta-suave">
                   <MapPin className="size-4 text-azul" /> {LOJA.endereco.linha2}
                 </span>
               </div>
@@ -195,17 +195,17 @@ function CartaoFlor({ id, close }: { id: number; close: () => void }) {
       </button>
       <div className="flex items-center gap-2.5">
         <span className="size-3 rounded-full ring-1 ring-black/10" style={{ background: f.cor }} />
-        <p className="font-label text-[10px] uppercase tracking-[0.24em] text-tinta-suave">{f.cientifico}</p>
+        <p className="text-[10px] uppercase tracking-[0.24em] text-tinta-suave">{f.cientifico}</p>
       </div>
       <h3 className="mt-1 font-script text-[54px] leading-none text-azul">{f.nome}</h3>
       <p className="mt-3 text-[14.5px] leading-relaxed text-tinta">{f.significado}</p>
       <dl className="mt-4 space-y-2 border-t border-dashed border-tinta/15 pt-4 text-[13px] leading-snug">
         <div>
-          <dt className="font-label text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Combina com</dt>
+          <dt className="text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Combina com</dt>
           <dd className="mt-0.5 font-semibold">{f.idealPara}</dd>
         </div>
         <div>
-          <dt className="font-label text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Dica de cuidado</dt>
+          <dt className="text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Dica de cuidado</dt>
           <dd className="mt-0.5 text-tinta-suave">{f.cuidado}</dd>
         </div>
       </dl>
@@ -213,7 +213,7 @@ function CartaoFlor({ id, close }: { id: number; close: () => void }) {
         href={whatsappLink("Oi! Quero um buquê com " + f.nome.toLowerCase() + ". Pode me ajudar?")}
         target="_blank"
         rel="noreferrer"
-        className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-lima px-5 font-round text-[14px] font-semibold text-tinta transition hover:bg-[#d4e83e]"
+        className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-lima px-5 text-[14px] font-semibold text-tinta transition hover:bg-[#d4e83e]"
       >
         <WhatsIcon className="size-4" />
         Quero com {f.nome.toLowerCase()}

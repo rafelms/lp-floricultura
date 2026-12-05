@@ -724,7 +724,7 @@ export default function Bouquet3D({
                 type="button"
                 onClick={() => jump(i)}
                 aria-current={active === i ? "step" : undefined}
-                className="group flex cursor-pointer items-center gap-3 py-1.5 font-label text-[10px] uppercase tracking-[0.22em] text-tinta/70"
+                className="group flex cursor-pointer items-center gap-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-tinta/70"
               >
                 <span className="translate-x-1.5 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {n}
