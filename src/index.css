@@ -113,6 +113,37 @@
   transform: none;
 }
 
+/* links da navbar: cor e um traço que cresce do centro, sem pressa */
+.link-nav {
+  position: relative;
+  padding-block: 6px;
+  transition: color 0.45s var(--ease-organico);
+}
+.link-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--color-azul);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.55s var(--ease-organico), background-color 0.45s var(--ease-organico);
+}
+.link-nav:hover {
+  color: var(--color-azul);
+}
+.link-nav:hover::after,
+.link-nav:focus-visible::after,
+.link-nav[aria-current]::after {
+  transform: scaleX(1);
+}
+.link-nav[aria-current]:not(:hover)::after {
+  background: var(--color-lima-escuro);
+}
+
 @keyframes faixa {
   to {
     transform: translateX(-50%);
