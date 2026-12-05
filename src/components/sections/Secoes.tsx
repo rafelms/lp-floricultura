@@ -594,7 +594,7 @@ export function Rodape() {
             rel="noopener"
             className="text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-lima hover:decoration-lima/60"
           >
-            Rafael Santana
+            Rafael Menezes
           </a>
         </p>
       </div>
