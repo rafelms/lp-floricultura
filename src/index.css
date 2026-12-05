@@ -27,10 +27,11 @@
   --color-tinta-suave: #4a5a68;
 
   /* tipografia — três papéis, como no guia de estilo:
-     título (Cormorant Garamond), acento (Great Vibes), texto (Helvetica Neue) */
+     título (Cormorant Garamond), acento (Great Vibes), texto (Inter Tight, no lugar
+     da Helvetica Neue, que é paga) */
   --font-titulo: "Cormorant Garamond", "Cormorant", Georgia, serif;
   --font-script: "Great Vibes", cursive;
-  --font-sans: "Helvetica Neue", "HelveticaNeue", "HelveticaNeueCyr", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
 
   --ease-organico: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

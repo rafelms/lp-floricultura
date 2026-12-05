@@ -228,9 +228,9 @@ export function ComoPedir() {
           </h2>
         </div>
 
-        <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+        <ol className="relative mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {/* caminho tracejado entre os passos */}
-          <svg aria-hidden className="absolute left-0 top-7 hidden h-10 w-full md:block" viewBox="0 0 1000 40" preserveAspectRatio="none" fill="none">
+          <svg aria-hidden className="absolute left-0 top-7 hidden h-10 w-full lg:block" viewBox="0 0 1000 40" preserveAspectRatio="none" fill="none">
             <path d="M40 20 C 200 -10, 300 45, 500 20 S 800 -5, 960 22" stroke="#E0F354" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
           </svg>
           {PASSOS.map((p, i) => (

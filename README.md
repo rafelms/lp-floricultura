@@ -28,6 +28,6 @@ npm run build    # gera a versão estática em dist/
 Para oferecer a página a outra floricultura, basta trocar os dados em
 `src/lib/site.ts`.
 
-Tipografia: Cormorant Garamond (títulos), Great Vibes (acentos) e Helvetica Neue (texto).
+Tipografia: Cormorant Garamond (títulos), Great Vibes (acentos) e Inter Tight (texto).
 
 Stack: Vite, React, TypeScript, Tailwind CSS v4, lucide-react.
