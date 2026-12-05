@@ -174,7 +174,11 @@ export default function Bouquet3D({
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, sx: -1, sy: -1, inside: false, type: "mouse" }
     let spin = 0
     let spinVel = 0
-    let drag: { id: number; x: number; moved: number } | null = null
+    // arrastar na horizontal gira (mouse e dedo; o scroll vertical segue livre pelo
+    // touch-action: pan-y). Um toque curto, sem arrastar, fixa a flor tocada; no
+    // vazio, fecha. O toque é detectado aqui, sem depender do evento "click", que o
+    // Safari do iPhone não dispara sobre um canvas.
+    let drag: { id: number; x: number; y: number; moved: number; t: number } | null = null
     const onMove = (e: PointerEvent) => {
       const r = stage.getBoundingClientRect()
       pointer.sx = e.clientX - r.left
@@ -184,40 +188,42 @@ export default function Bouquet3D({
       pointer.inside = true
       pointer.type = e.pointerType
       if (drag && drag.id === e.pointerId) {
-        spinVel += (e.clientX - drag.x) * 0.0022
-        drag.moved += Math.abs(e.clientX - drag.x)
+        const dx = e.clientX - drag.x
+        spinVel += dx * (e.pointerType === "mouse" ? 0.0022 : 0.003)
+        drag.moved += Math.abs(dx) + Math.abs(e.clientY - drag.y)
         drag.x = e.clientX
+        drag.y = e.clientY
       }
     }
-    const onLeave = () => {
-      pointer.inside = false
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") pointer.inside = false
     }
     const onDown = (e: PointerEvent) => {
       const t = e.target as HTMLElement
       if (t.closest("a,button,[data-card]")) return
-      if (e.pointerType === "mouse" && e.button === 0) {
-        drag = { id: e.pointerId, x: e.clientX, moved: 0 }
-        stage.style.cursor = "grabbing"
-      }
+      if (e.pointerType === "mouse" && e.button !== 0) return
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, t: performance.now() }
+      if (e.pointerType === "mouse") stage.style.cursor = "grabbing"
     }
-    // toque: um tap fixa a flor tocada; tap no vazio fecha
-    const onClick = (e: MouseEvent) => {
-      const t = e.target as HTMLElement
-      if (t.closest("a,button,[data-card]")) return
-      if (drag && drag.moved > 6) return
+    const onUp = (e: PointerEvent) => {
+      const d = drag
+      drag = null
+      stage.style.cursor = ""
+      if (!d || d.id !== e.pointerId) return
+      if (d.moved > 10 || performance.now() - d.t > 600) return
       const r = stage.getBoundingClientRect()
-      const id = pick(e.clientX - r.left, e.clientY - r.top)
-      pinned.current = id
+      pinned.current = pick(e.clientX - r.left, e.clientY - r.top)
     }
-    const onUp = () => {
-      setTimeout(() => (drag = null), 0)
+    // o navegador assumiu o gesto (scroll vertical): não é toque nem arraste
+    const onCancel = () => {
+      drag = null
       stage.style.cursor = ""
     }
     stage.addEventListener("pointermove", onMove)
     stage.addEventListener("pointerleave", onLeave)
     stage.addEventListener("pointerdown", onDown)
-    stage.addEventListener("click", onClick)
     window.addEventListener("pointerup", onUp)
+    window.addEventListener("pointercancel", onCancel)
 
     // ---- projeção dos pontos de toque --------------------------------------------
     type Proj = { id: number; x: number; y: number; r: number; w: number }
@@ -458,8 +464,8 @@ export default function Bouquet3D({
       stage.removeEventListener("pointermove", onMove)
       stage.removeEventListener("pointerleave", onLeave)
       stage.removeEventListener("pointerdown", onDown)
-      stage.removeEventListener("click", onClick)
       window.removeEventListener("pointerup", onUp)
+      window.removeEventListener("pointercancel", onCancel)
       gfx.dispose()
     }
   }, [])
