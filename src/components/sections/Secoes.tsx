@@ -565,7 +565,7 @@ export function Final() {
 
 export function Rodape() {
   return (
-    <footer className="bg-tinta px-[5vw] pb-28 pt-14 text-white/80 md:pb-14">
+    <footer className="bg-tinta px-[5vw] py-14 text-white/80">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
@@ -599,33 +599,5 @@ export function Rodape() {
         </p>
       </div>
     </footer>
-  )
-}
-
-/* --------------------------------------------------------------------------
- * Botão flutuante do WhatsApp
- * ------------------------------------------------------------------------ */
-export function ZapFlutuante() {
-  const [mostra, setMostra] = React.useState(false)
-  React.useEffect(() => {
-    const on = () => setMostra(window.scrollY > window.innerHeight * 0.8)
-    on()
-    window.addEventListener("scroll", on, { passive: true })
-    return () => window.removeEventListener("scroll", on)
-  }, [])
-  return (
-    <a
-      href={whatsappLink("Oi! Vim pelo site e quero um buquê.")}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Conversar no WhatsApp"
-      className={
-        "fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-azul text-white ring-4 ring-papel shadow-[0_12px_30px_-10px_rgba(0,153,255,0.8)] transition duration-500 ease-organico hover:scale-105 md:bottom-8 md:right-8 " +
-        (mostra ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0")
-      }
-    >
-      <WhatsIcon className="size-7" />
-      <span aria-hidden className="absolute inset-0 -z-10 rounded-full bg-azul/40 motion-safe:animate-ping" style={{ animationDuration: "2.6s" }} />
-    </a>
   )
 }

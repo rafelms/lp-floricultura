@@ -1,5 +1,5 @@
 import Hero from "@/components/sections/Hero"
-import { Bilhetes, Cabecalho, ComoPedir, Faixa, Final, Flores, Ocasioes, Onde, Rodape, ZapFlutuante } from "@/components/sections/Secoes"
+import { Bilhetes, Cabecalho, ComoPedir, Faixa, Final, Flores, Ocasioes, Onde, Rodape } from "@/components/sections/Secoes"
 
 export default function App() {
   return (
@@ -19,7 +19,6 @@ export default function App() {
         <Final />
       </main>
       <Rodape />
-      <ZapFlutuante />
     </div>
   )
 }
