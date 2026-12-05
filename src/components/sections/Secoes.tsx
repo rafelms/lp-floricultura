@@ -364,7 +364,7 @@ export function Onde() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <p className="absolute -bottom-8 left-6 rotate-[-3deg] font-script text-[30px] text-azul">passa aqui pra ver as flores do dia!</p>
+          <p className="mt-4 rotate-[-2deg] pl-4 font-script text-[28px] text-azul md:absolute md:-bottom-10 md:left-6 md:mt-0 md:pl-0 md:text-[30px]">passa aqui pra ver as flores do dia!</p>
         </div>
       </div>
     </section>
@@ -398,7 +398,7 @@ export function Final() {
 
 export function Rodape() {
   return (
-    <footer className="bg-tinta px-[5vw] py-14 text-white/80">
+    <footer className="bg-tinta px-[5vw] pb-28 pt-14 text-white/80 md:pb-14">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex items-center gap-2.5">

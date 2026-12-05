@@ -9,7 +9,7 @@ import { BotaoZap, Marca, Seta, WhatsIcon } from "./bits"
  */
 const KEYS: BouquetKey[] = [
   { spin: 0.35, el: 12, size: 0.86, ox: 0.4, oy: 0.02 },
-  { spin: 1.9, el: 30, size: 1.02, ox: 0.0, oy: -0.1 },
+  { spin: 1.9, el: 30, size: 0.94, ox: 0.06, oy: -0.1 },
   { spin: 6.55, el: 4, size: 0.86, ox: -0.42, oy: 0.04 },
   { spin: 7.9, el: 58, size: 0.62, ox: 0.0, oy: 0.3 },
 ]
@@ -35,7 +35,7 @@ export default function Hero() {
         <>
           {/* =========================== 0 · capa =========================== */}
           <div className="quadro pointer-events-none absolute inset-0">
-            <div className="absolute left-[6vw] right-[6vw] top-[13svh] md:right-auto md:top-1/2 md:w-[46vw] md:max-w-[640px] md:-translate-y-[46%]">
+            <div className="absolute left-[6vw] right-[6vw] top-[13svh] largo:right-auto largo:top-1/2 largo:w-[46vw] largo:max-w-[760px] largo:-translate-y-[46%]">
               <p {...sc(0, "rise", 0)} className="mb-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
                 <span className="inline-block size-1.5 rounded-full bg-azul" />
                 Floricultura em {LOJA.cidade}
@@ -52,11 +52,11 @@ export default function Hero() {
                   <span className="font-script text-[1.55em] leading-[0.6] text-azul">flores</span>
                 </span>
               </h1>
-              <p {...sc(0, "rise", 0.4)} className="mt-6 hidden max-w-[34ch] text-[17px] leading-relaxed text-tinta-suave md:block" style={{ opacity: 0 }}>
+              <p {...sc(0, "rise", 0.4)} className="mt-6 hidden max-w-[34ch] text-[17px] leading-relaxed text-tinta-suave largo:block" style={{ opacity: 0 }}>
                 Buquês montados à mão, um por um, para quem você ama — e entregues com
                 um cartão escrito do seu jeito.
               </p>
-              <div {...sc(0, "rise", 0.55)} className="pointer-events-auto mt-8 hidden flex-wrap items-center gap-3 md:flex" style={{ opacity: 0 }}>
+              <div {...sc(0, "rise", 0.55)} className="pointer-events-auto mt-8 hidden flex-wrap items-center gap-3 largo:flex" style={{ opacity: 0 }}>
                 <BotaoZap href={whatsappLink(MSG_GERAL)}>
                   <WhatsIcon />
                   Montar meu buquê
@@ -71,7 +71,7 @@ export default function Hero() {
               </div>
             </div>
             {/* versão retrato: texto embaixo */}
-            <div {...sc(0, "rise", 0.5)} className="pointer-events-auto absolute inset-x-[6vw] bottom-[5svh] md:hidden" style={{ opacity: 0 }}>
+            <div {...sc(0, "rise", 0.5)} className="pointer-events-auto absolute inset-x-[6vw] bottom-[5svh] mx-auto max-w-[520px] largo:hidden" style={{ opacity: 0 }}>
               <p className="mb-4 max-w-[34ch] text-[15px] leading-relaxed text-tinta-suave">
                 Buquês montados à mão para quem você ama, com entrega em toda Palmas.
               </p>
@@ -82,7 +82,7 @@ export default function Hero() {
             </div>
             <p
               {...sc(0, "fade", 0.8)}
-              className="absolute bottom-[4svh] right-[8vw] hidden items-center gap-2 font-script text-[26px] text-azul md:flex"
+              className="absolute bottom-[4svh] right-[8vw] hidden items-center gap-2 font-script text-[26px] text-azul largo:flex"
               style={{ opacity: 0 }}
             >
               <Seta className="h-8 w-14 -scale-x-100 rotate-[200deg]" />
@@ -92,7 +92,7 @@ export default function Hero() {
 
           {/* ======================== 1 · as sete flores ===================== */}
           <div className="quadro pointer-events-none absolute inset-0">
-            <div className="absolute left-[6vw] top-[11svh] max-w-[30ch] md:top-[14svh]">
+            <div className="absolute left-[6vw] top-[11svh] max-w-[30ch] largo:top-[14svh]">
               <p {...sc(1, "rise", 0)} className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
                 <span className="text-azul">02</span> — Um de cada
               </p>
@@ -101,14 +101,14 @@ export default function Hero() {
                 <br />
                 sete jeitos de <span className="font-script text-[1.4em] leading-[0.6] text-azul">dizer</span>
               </h2>
-              <p {...sc(1, "rise", 0.25)} className="mt-4 hidden text-[15px] leading-relaxed text-tinta-suave md:block" style={{ opacity: 0 }}>
+              <p {...sc(1, "rise", 0.25)} className="mt-4 hidden text-[15px] leading-relaxed text-tinta-suave largo:block" style={{ opacity: 0 }}>
                 Cada flor tem um recado. Passe o cursor por cima de uma delas — ou toque — para
                 descobrir o que ela diz.
               </p>
             </div>
             <ul
               {...sc(1, "rise", 0.4)}
-              className="manter pointer-events-auto absolute inset-x-[4vw] bottom-[4svh] flex flex-wrap justify-center gap-2 md:bottom-[6svh]"
+              className="manter pointer-events-auto absolute inset-x-[4vw] bottom-[4svh] flex flex-wrap justify-center gap-2 largo:bottom-[6svh]"
               style={{ opacity: 0 }}
               onPointerLeave={() => focus(null)}
             >
@@ -132,7 +132,7 @@ export default function Hero() {
 
           {/* ========================= 2 · feito à mão ======================== */}
           <div className="quadro pointer-events-none absolute inset-0">
-            <div className="absolute inset-x-[6vw] bottom-[6svh] md:bottom-auto md:left-auto md:right-[9vw] md:top-1/2 md:w-[38vw] md:max-w-[520px] md:-translate-y-1/2">
+            <div className="absolute inset-x-[6vw] bottom-[6svh] largo:bottom-auto largo:left-auto largo:right-[9vw] largo:top-1/2 largo:w-[38vw] largo:max-w-[520px] largo:-translate-y-1/2">
               <p {...sc(2, "rise", 0)} className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
                 <span className="text-azul">03</span> — Sem pressa
               </p>
@@ -145,7 +145,7 @@ export default function Hero() {
                 Nada de buquê pronto esperando na vitrine. A gente escolhe flor por flor,
                 ajeita o papel, dá o laço e manda uma foto antes de sair para a entrega.
               </p>
-              <ul {...sc(2, "rise", 0.4)} className="mt-6 hidden gap-6 text-[14px] font-semibold md:flex" style={{ opacity: 0 }}>
+              <ul {...sc(2, "rise", 0.4)} className="mt-6 hidden gap-6 text-[14px] font-semibold largo:flex" style={{ opacity: 0 }}>
                 <li className="flex items-center gap-2"><Truck className="size-4 text-azul" /> Entrega em toda a região</li>
                 <li className="flex items-center gap-2"><PenLine className="size-4 text-azul" /> Cartão escrito à mão</li>
               </ul>

@@ -351,11 +351,16 @@ export default function Bouquet3D({
     let W = 1
     let H = 1
     let dpr = 1
+    /** 1 = resolução cheia; cai sozinho se a máquina não acompanhar */
+    let quality = 1
+    let slow = 0
+    let sampled = 0
     const measure = () => {
       const sr = stage.getBoundingClientRect()
       W = Math.max(1, sr.width)
       H = Math.max(1, sr.height)
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // telas pequenas têm DPR alto e GPU modesta: o teto é menor lá
+      dpr = Math.min(window.devicePixelRatio || 1, W < 768 ? 1.6 : 2) * quality
       const cw = Math.round(W * dpr)
       const ch = Math.round(H * dpr)
       if (canvas.width !== cw || canvas.height !== ch) {
@@ -365,6 +370,13 @@ export default function Bouquet3D({
     }
     const ro = new ResizeObserver(measure)
     ro.observe(stage)
+    let cardW = 330
+    let cardH = 360
+    const cro = new ResizeObserver(() => {
+      cardW = cardEl.offsetWidth
+      cardH = cardEl.offsetHeight
+    })
+    cro.observe(cardEl)
     measure()
 
     const items = Array.from(stage.querySelectorAll<HTMLElement>("[data-sc]")).map((el) => ({
@@ -466,7 +478,20 @@ export default function Bouquet3D({
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
-      const dt = Math.min(0.05, (now - last) / 1000)
+      const raw = now - last
+      const dt = Math.min(0.05, raw / 1000)
+      if (quality > 0.55 && raw < 200) {
+        sampled++
+        if (raw > 24) slow++
+        if (sampled >= 90) {
+          if (slow > 30) {
+            quality = Math.max(0.55, quality - 0.2)
+            measure()
+          }
+          sampled = 0
+          slow = 0
+        }
+      }
       last = now
       const L = look.current
       const moving = !L.reduced
@@ -486,6 +511,9 @@ export default function Bouquet3D({
       // câmera
       const tall = H > W * 1.05
       const k = keyAt(coord, tall)
+      // em retrato, "size" vale como num celular (~375×812); num tablet em pé o
+      // buquê não engole a tela
+      if (tall) k.size *= Math.min(1.1, Math.pow(H / W / 2.165, 0.65))
       const hover = pointer.inside && pointer.type === "mouse"
       pointer.x += ((hover ? pointer.tx : 0) - pointer.x) * (1 - Math.exp(-dt * 3))
       pointer.y += ((hover ? pointer.ty : 0) - pointer.y) * (1 - Math.exp(-dt * 3))
@@ -546,8 +574,8 @@ export default function Bouquet3D({
           })
         }
         if (target) {
-          const cw = cardEl.offsetWidth
-          const chh = cardEl.offsetHeight
+          const cw = cardW
+          const chh = cardH
           let x: number
           let y: number
           if (W < 640) {
@@ -653,6 +681,7 @@ export default function Bouquet3D({
       stop()
       io.disconnect()
       ro.disconnect()
+      cro.disconnect()
       document.removeEventListener("visibilitychange", onVis)
       stage.removeEventListener("pointermove", onMove)
       stage.removeEventListener("pointerleave", onLeave)
