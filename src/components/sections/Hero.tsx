@@ -72,6 +72,7 @@ export default function Hero() {
             </div>
             {/* versão retrato: texto embaixo */}
             <div {...sc(0, "rise", 0.5)} className="pointer-events-auto absolute inset-x-[6vw] bottom-[5svh] mx-auto max-w-[520px] largo:hidden" style={{ opacity: 0 }}>
+              <Deslize className="mb-4 justify-center" texto="Deslize para baixo" />
               <p className="mb-4 max-w-[34ch] text-[15px] leading-relaxed text-tinta-suave">
                 Buquês montados à mão para quem você ama, com entrega em toda Palmas.
               </p>
@@ -79,6 +80,9 @@ export default function Hero() {
                 <WhatsIcon />
                 Montar meu buquê
               </BotaoZap>
+            </div>
+            <div {...sc(0, "fade", 0.9)} className="absolute bottom-[3.5svh] left-1/2 hidden -translate-x-1/2 largo:block" style={{ opacity: 0 }}>
+              <Deslize className="flex-col-reverse" texto="Role para baixo" />
             </div>
             <p
               {...sc(0, "fade", 0.8)}
@@ -219,5 +223,15 @@ function CartaoFlor({ id, close }: { id: number; close: () => void }) {
         Quero com {f.nome.toLowerCase()}
       </a>
     </article>
+  )
+}
+
+/** aviso discreto de que a página continua: texto pequeno e um fio com um ponto descendo */
+function Deslize({ texto, className = "" }: { texto: string; className?: string }) {
+  return (
+    <p className={"flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.3em] text-tinta-suave " + className}>
+      <span aria-hidden className="desliza" />
+      {texto}
+    </p>
   )
 }

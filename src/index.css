@@ -132,7 +132,35 @@
   }
 }
 
+/* aviso "deslize para baixo": um ponto que desce por um fio, devagar */
+.desliza {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 28px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-tinta) 14%, transparent);
+}
+.desliza::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 10px;
+  background: var(--color-azul);
+  animation: desliza 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes desliza {
+  0% { transform: translateY(-10px); }
+  70%, 100% { transform: translateY(28px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .desliza::after {
+    animation: none;
+    transform: translateY(9px);
+  }
   .surge {
     opacity: 1;
     transform: none;
