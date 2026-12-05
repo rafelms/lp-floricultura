@@ -14,7 +14,7 @@ const KEYS: BouquetKey[] = [
   { spin: 7.9, el: 58, size: 0.62, ox: 0.0, oy: 0.3 },
 ]
 const KEYS_TALL: Partial<BouquetKey>[] = [
-  { size: 1.0, ox: 0, oy: -0.06 },
+  { size: 0.92, ox: 0, oy: -0.03 },
   { size: 1.22, ox: 0, oy: -0.02 },
   { size: 1.0, ox: 0, oy: 0.36 },
   { size: 0.9, ox: 0, oy: 0.38 },
@@ -71,8 +71,8 @@ export default function Hero() {
               </div>
             </div>
             {/* versão retrato: texto embaixo */}
-            <div {...sc(0, "rise", 0.5)} className="pointer-events-auto absolute inset-x-[6vw] bottom-[5svh] mx-auto max-w-[520px] largo:hidden" style={{ opacity: 0 }}>
-              <Deslize className="mb-4 justify-center" texto="Deslize para baixo" />
+            {/* o aviso de deslizar fica embaixo do botão: acima dele, caía sobre o pé do buquê */}
+            <div {...sc(0, "rise", 0.5)} className="pointer-events-auto absolute inset-x-[6vw] bottom-[max(14px,2svh)] mx-auto max-w-[520px] largo:hidden" style={{ opacity: 0 }}>
               <p className="mb-4 max-w-[34ch] text-[15px] leading-relaxed text-tinta-suave">
                 Buquês montados à mão para quem você ama, com entrega em toda Palmas.
               </p>
@@ -80,6 +80,7 @@ export default function Hero() {
                 <WhatsIcon />
                 Montar meu buquê
               </BotaoZap>
+              <Deslize className="mt-3 justify-center" texto="Deslize para baixo" />
             </div>
             <div {...sc(0, "fade", 0.9)} className="absolute bottom-[3.5svh] left-1/2 hidden -translate-x-1/2 largo:block" style={{ opacity: 0 }}>
               <Deslize className="flex-col-reverse" texto="Role para baixo" />
