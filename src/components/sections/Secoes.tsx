@@ -584,9 +584,20 @@ export function Rodape() {
           </a>
         </div>
       </div>
-      <p className="mx-auto mt-10 max-w-[1200px] border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.24em] text-white/40">
-        © {new Date().getFullYear()} {LOJA.nome}
-      </p>
+      <div className="mx-auto mt-10 flex max-w-[1200px] flex-col gap-2 border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.24em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} {LOJA.nome}</p>
+        <p>
+          Desenvolvido por{" "}
+          <a
+            href="https://rafaelmenezes.dev.br"
+            target="_blank"
+            rel="noopener"
+            className="text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-lima hover:decoration-lima/60"
+          >
+            Rafael Santana
+          </a>
+        </p>
+      </div>
     </footer>
   )
 }
