@@ -1,5 +1,7 @@
 import * as React from "react"
-import { Cake, Camera, Clock, Flower2, Heart, HeartHandshake, MapPin, MessageCircleHeart, PenLine, Sparkles, Sun, Truck } from "lucide-react"
+import { Cake, Camera, ChevronDown, Clock, Flower2, Heart, HeartHandshake, MapPin, MessageCircleHeart, PenLine, Sparkles, Sun, Truck } from "lucide-react"
+import BouquetMini from "@/components/ui/bouquet-mini"
+import { RECEITA_COMPLETA, receita, type Receita } from "@/components/ui/bouquet-geometry"
 import { FLORES, LOJA, whatsappLink } from "@/lib/site"
 import { BotaoZap, Marca, Marcador, Seta, WhatsIcon, useVisto } from "./bits"
 
@@ -68,19 +70,86 @@ export function Faixa() {
 }
 
 /* --------------------------------------------------------------------------
- * Ocasiões
+ * Ocasiões — cada card abre, em cascata, o buquê sugerido em 3D
  * ------------------------------------------------------------------------ */
-const OCASIOES = [
-  { icone: Heart, titulo: "Amor", texto: "Para o começo, para os anos juntos, para o pedido.", combo: "Rosas vermelhas + gipsófila", rot: "-rotate-[1.5deg]" },
-  { icone: Cake, titulo: "Aniversário", texto: "Mais um ano de alguém que faz falta quando não está.", combo: "Gérberas + astromélias", rot: "rotate-[1deg]" },
-  { icone: HeartHandshake, titulo: "Para a mãe", texto: "Um obrigado que não cabe só no abraço.", combo: "Lírios + rosas claras", rot: "-rotate-[0.6deg]" },
-  { icone: Sun, titulo: "Amizade", texto: "Para quem segura a sua mão nos dias difíceis.", combo: "Girassóis + astromélias", rot: "rotate-[1.8deg]" },
-  { icone: MessageCircleHeart, titulo: "Desculpa", texto: "Às vezes um buquê começa a conversa melhor.", combo: "Tulipas + gipsófila", rot: "-rotate-[1.2deg]" },
-  { icone: Sparkles, titulo: "Só porque sim", texto: "Os melhores presentes não precisam de data.", combo: "Um de cada, como o buquê lá de cima", rot: "rotate-[0.8deg]" },
+type Ocasiao = {
+  icone: React.ComponentType<{ className?: string; strokeWidth?: number }>
+  titulo: string
+  texto: string
+  combo: string
+  rot: string
+  /** flores que aparecem no buquê, com a cor do ponto na legenda */
+  legenda: { nome: string; cor: string }[]
+  receita: Receita
+}
+
+const OCASIOES: Ocasiao[] = [
+  {
+    icone: Heart, titulo: "Amor", texto: "Para o começo, para os anos juntos, para o pedido.",
+    combo: "Rosas vermelhas e gipsófila", rot: "-rotate-[1.5deg]",
+    legenda: [{ nome: "Rosas vermelhas", cor: "#C8163A" }, { nome: "Gipsófila", cor: "#E6EAF0" }],
+    receita: receita(
+      [{ tipo: "rosa" }, { tipo: "rosa" }, { tipo: "rosa" }, { tipo: "rosa" }, { tipo: "rosa" }, { tipo: "rosa" }],
+      7, 5,
+    ),
+  },
+  {
+    icone: Cake, titulo: "Aniversário", texto: "Mais um ano de alguém que faz falta quando não está.",
+    combo: "Gérberas, astromélias e gipsófila", rot: "rotate-[1deg]",
+    legenda: [
+      { nome: "Gérberas coloridas", cor: "#EC4E7A" },
+      { nome: "Astromélias", cor: "#F07A2E" },
+      { nome: "Gipsófila", cor: "#E6EAF0" },
+    ],
+    receita: receita(
+      [
+        { tipo: "gerbera", tom: "laranja" }, { tipo: "astromelia" }, { tipo: "gerbera", tom: "rosa" },
+        { tipo: "astromelia" }, { tipo: "gerbera", tom: "amarela" }, { tipo: "gerbera", tom: "rosa" },
+      ],
+      3, 8,
+    ),
+  },
+  {
+    icone: HeartHandshake, titulo: "Para a mãe", texto: "Um obrigado que não cabe só no abraço.",
+    combo: "Lírios, rosas claras e gipsófila", rot: "-rotate-[0.6deg]",
+    legenda: [{ nome: "Lírios", cor: "#F2A7BE" }, { nome: "Rosas claras", cor: "#F2B3C4" }, { nome: "Gipsófila", cor: "#E6EAF0" }],
+    receita: receita(
+      [{ tipo: "lirio" }, { tipo: "rosa", tom: "clara" }, { tipo: "rosa", tom: "clara" }, { tipo: "lirio" }, { tipo: "rosa", tom: "clara" }],
+      4, 12,
+    ),
+  },
+  {
+    icone: Sun, titulo: "Amizade", texto: "Para quem segura a sua mão nos dias difíceis.",
+    combo: "Girassóis, astromélias e gipsófila", rot: "rotate-[1.8deg]",
+    legenda: [{ nome: "Girassóis", cor: "#F2B705" }, { nome: "Astromélias", cor: "#F07A2E" }, { nome: "Gipsófila", cor: "#E6EAF0" }],
+    receita: receita(
+      [{ tipo: "girassol", escala: 0.78 }, { tipo: "astromelia" }, { tipo: "girassol", escala: 0.82 }, { tipo: "astromelia" }, { tipo: "girassol", escala: 0.82 }],
+      2, 4,
+    ),
+  },
+  {
+    icone: MessageCircleHeart, titulo: "Desculpa", texto: "Às vezes um buquê começa a conversa melhor.",
+    combo: "Tulipas e gipsófila", rot: "-rotate-[1.2deg]",
+    legenda: [{ nome: "Tulipas", cor: "#E35D8F" }, { nome: "Gipsófila", cor: "#E6EAF0" }],
+    receita: receita(
+      [
+        { tipo: "tulipa", tom: "rosa" }, { tipo: "tulipa", tom: "branca" }, { tipo: "tulipa", tom: "lilas" },
+        { tipo: "tulipa", tom: "rosa" }, { tipo: "tulipa", tom: "branca" }, { tipo: "tulipa", tom: "lilas" },
+      ],
+      6, 9,
+    ),
+  },
+  {
+    icone: Sparkles, titulo: "Só porque sim", texto: "Os melhores presentes não precisam de data.",
+    combo: "Um de cada, como o buquê lá de cima", rot: "rotate-[0.8deg]",
+    legenda: FLORES.map((f) => ({ nome: f.nome, cor: f.cor })),
+    receita: RECEITA_COMPLETA,
+  },
 ]
 
 export function Ocasioes() {
   const ref = useVisto<HTMLElement>()
+  const [aberta, setAberta] = React.useState<number | null>(null)
   return (
     <section ref={ref} id="ocasioes" className="relative bg-papel-quente px-[5vw] py-24 md:py-36">
       <div className="mx-auto max-w-[1200px]">
@@ -98,35 +167,133 @@ export function Ocasioes() {
           </p>
         </div>
 
-        <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {OCASIOES.map((o, i) => (
             <li key={o.titulo} className="surge" style={{ "--atraso": i * 0.07 + "s" } as React.CSSProperties}>
-              <a
-                href={whatsappLink("Oi! Quero um buquê para " + o.titulo.toLowerCase() + ". Vocês me ajudam a escolher?")}
-                target="_blank"
-                rel="noreferrer"
-                className={
-                  "group relative flex h-full cursor-pointer flex-col rounded-[26px] border border-tinta/10 bg-papel p-7 transition duration-300 ease-organico hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_22px_40px_-24px_rgba(14,34,51,0.45)] " +
-                  o.rot
-                }
-              >
-                <span className="grid size-12 place-items-center rounded-full bg-azul-nevoa text-azul transition group-hover:bg-lima group-hover:text-tinta">
-                  <o.icone className="size-5" strokeWidth={1.8} />
-                </span>
-                <h3 className="mt-6 font-script text-[46px] leading-none text-tinta">{o.titulo}</h3>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-tinta-suave">{o.texto}</p>
-                <p className="mt-6 border-t border-dashed border-tinta/15 pt-4 text-[13px] font-semibold text-tinta/80">
-                  Sugestão: {o.combo}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-bold text-azul">
-                  Pedir esse <Seta className="h-4 w-8 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </a>
+              <CartaoOcasiao o={o} aberto={aberta === i} alternar={() => setAberta(aberta === i ? null : i)} />
             </li>
           ))}
         </ul>
       </div>
     </section>
+  )
+}
+
+function CartaoOcasiao({ o, aberto, alternar }: { o: Ocasiao; aberto: boolean; alternar: () => void }) {
+  const id = React.useId()
+  const cardRef = React.useRef<HTMLDivElement | null>(null)
+  // o 3D só existe enquanto o painel está aberto (e durante a animação de fechar)
+  const [montado, setMontado] = React.useState(false)
+  React.useEffect(() => {
+    if (aberto) {
+      setMontado(true)
+      const t = setTimeout(() => {
+        const el = cardRef.current
+        if (!el) return
+        const r = el.getBoundingClientRect()
+        if (r.bottom > window.innerHeight - 16) el.scrollIntoView({ behavior: "smooth", block: "nearest" })
+      }, 420)
+      return () => clearTimeout(t)
+    }
+    const t = setTimeout(() => setMontado(false), 520)
+    return () => clearTimeout(t)
+  }, [aberto])
+
+  const pedido = "Oi! Quero o buquê sugerido para " + o.titulo.toLowerCase() + ": " + o.combo.toLowerCase() + "."
+  return (
+    <div
+      ref={cardRef}
+      className={
+        "group relative flex flex-col rounded-[26px] border border-tinta/10 bg-papel p-7 transition duration-300 ease-organico hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_22px_40px_-24px_rgba(14,34,51,0.45)] " +
+        (aberto ? "rotate-0 shadow-[0_26px_50px_-28px_rgba(14,34,51,0.5)]" : o.rot)
+      }
+    >
+      <span
+        className={
+          "grid size-12 place-items-center rounded-full transition " +
+          (aberto ? "bg-lima text-tinta" : "bg-azul-nevoa text-azul group-hover:bg-lima group-hover:text-tinta")
+        }
+      >
+        <o.icone className="size-5" strokeWidth={1.8} />
+      </span>
+      <h3 className="mt-6 font-script text-[46px] leading-none text-tinta">{o.titulo}</h3>
+      <p className="mt-3 text-[15.5px] leading-relaxed text-tinta-suave">{o.texto}</p>
+
+      <div className="mt-6 border-t border-dashed border-tinta/15 pt-4">
+        <button
+          type="button"
+          onClick={alternar}
+          aria-expanded={aberto}
+          aria-controls={id}
+          className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-full text-left text-[13px] font-semibold text-tinta/80 transition hover:text-azul"
+        >
+          <span>Sugestão: {o.combo}</span>
+          <span
+            className={
+              "grid size-9 shrink-0 place-items-center rounded-full border transition duration-300 ease-organico " +
+              (aberto ? "rotate-180 border-transparent bg-azul text-white" : "border-tinta/15 text-azul group-hover:border-azul")
+            }
+            aria-hidden
+          >
+            <ChevronDown className="size-4" />
+          </span>
+        </button>
+      </div>
+
+      <div
+        id={id}
+        role="region"
+        aria-label={"Buquê sugerido para " + o.titulo}
+        className="grid transition-[grid-template-rows,opacity] duration-500 ease-organico"
+        style={{ gridTemplateRows: aberto ? "1fr" : "0fr", opacity: aberto ? 1 : 0 }}
+      >
+        <div className="overflow-hidden">
+          <div className="pt-4">
+            <div className="relative overflow-hidden rounded-[22px] bg-[radial-gradient(120%_90%_at_50%_30%,#ffffff_0%,#eef6ff_55%,#d6ecff_100%)]">
+              {montado && (
+                <BouquetMini
+                  receita={o.receita}
+                  label={"Buquê sugerido: " + o.combo}
+                  className="aspect-[4/5] w-full"
+                />
+              )}
+              {!montado && <div className="aspect-[4/5] w-full" />}
+              <p className="pointer-events-none absolute bottom-3 left-0 right-0 text-center font-script text-[22px] text-azul/80">
+                arraste para girar
+              </p>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {o.legenda.map((l) => (
+                <li key={l.nome} className="flex items-center gap-1.5 rounded-full bg-azul-nevoa px-3 py-1.5 text-[12.5px] font-semibold text-tinta/85">
+                  <span className="size-2 rounded-full ring-1 ring-black/10" style={{ background: l.cor }} />
+                  {l.nome}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <a
+        href={whatsappLink(aberto ? pedido : "Oi! Quero um buquê para " + o.titulo.toLowerCase() + ". Vocês me ajudam a escolher?")}
+        target="_blank"
+        rel="noreferrer"
+        className={
+          "mt-5 inline-flex min-h-11 items-center gap-2 self-start text-[14px] font-bold transition " +
+          (aberto ? "rounded-full bg-lima px-5 text-tinta shadow-[0_2px_0_#b9cc2e] hover:bg-[#d4e83e]" : "text-azul")
+        }
+      >
+        {aberto ? (
+          <>
+            <WhatsIcon className="size-4" /> Pedir esse buquê
+          </>
+        ) : (
+          <>
+            Pedir esse <Seta className="h-4 w-8 transition-transform duration-300 group-hover:translate-x-1" />
+          </>
+        )}
+      </a>
+    </div>
   )
 }
 
