@@ -82,13 +82,20 @@ export function Cabecalho() {
     if (rolarAte(hash)) e.preventDefault()
   }
   return (
-    <header
-      className={
-        "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-organico " +
-        (rolou ? "bg-papel/85 shadow-[0_1px_0_rgba(14,34,51,0.08)] backdrop-blur-md" : "")
-      }
-    >
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-[5vw] md:h-20">
+    <header className="fixed inset-x-0 top-0 z-40">
+      {/* vidro do cabeçalho: uma camada à parte (e não o próprio header) que
+          também sobe 160px acima da tela. No iPhone o Safari desenha a página
+          atrás da barra de status; sem isso, o texto que rola passa nítido
+          atrás do relógio. */}
+      <div
+        aria-hidden
+        className={
+          "pointer-events-none absolute inset-x-0 -top-40 bottom-0 transition-[opacity,box-shadow] duration-500 ease-organico " +
+          "bg-papel/70 backdrop-blur-xl backdrop-saturate-150 " +
+          (rolou ? "opacity-100 shadow-[0_1px_0_rgba(14,34,51,0.08)]" : "opacity-0")
+        }
+      />
+      <div className="relative mx-auto flex h-16 max-w-[1320px] items-center justify-between px-[5vw] md:h-20">
         <a href="#topo" onClick={clique} className="flex items-center gap-2.5 transition-opacity duration-300 hover:opacity-80" aria-label={LOJA.nome + " — início"}>
           <Marcador size={28} />
           <span className="font-script text-[34px] leading-none text-tinta [word-spacing:0.15em]">Flores &amp; Cia</span>
