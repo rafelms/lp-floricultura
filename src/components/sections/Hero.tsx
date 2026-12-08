@@ -1,6 +1,6 @@
 import { ArrowDown, MapPin, PenLine, Truck, X } from "lucide-react"
 import Bouquet3D, { type BouquetKey } from "@/components/ui/bouquet-3d"
-import { FLORES, LOJA, whatsappLink } from "@/lib/site"
+import { FLORES, LOJA, TEMA, whatsappLink } from "@/lib/site"
 import { BotaoZap, Marca, Seta, WhatsIcon } from "./bits"
 
 /*
@@ -28,18 +28,14 @@ export default function Hero() {
       keys={KEYS}
       keysTall={KEYS_TALL}
       nav={["Início", "As flores", "Feito à mão", "Seu buquê"]}
-      background="#FDFDFE"
-      fade="#EEF6FF"
+      background={TEMA.papel}
+      fade={TEMA.nevoa}
       card={(id, close) => <CartaoFlor id={id} close={close} />}
       frames={(sc, { focus, jump }) => (
         <>
           {/* =========================== 0 · capa =========================== */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute left-[6vw] right-[6vw] top-[13svh] largo:right-auto largo:top-1/2 largo:w-[46vw] largo:max-w-[760px] largo:-translate-y-[46%]">
-              <p {...sc(0, "rise", 0)} className="mb-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
-                <span className="inline-block size-1.5 rounded-full bg-azul" />
-                Floricultura em {LOJA.cidade}
-              </p>
               <h1 className="text-balance font-titulo text-[clamp(40px,5.4vw,84px)] font-normal leading-[1.08] tracking-[-0.02em]">
                 <span {...sc(0, "clip", 0.05)} className="block" style={{ opacity: 0 }}>
                   Tem coisa que a gente
@@ -48,12 +44,11 @@ export default function Hero() {
                   só consegue dizer
                 </span>
                 <span {...sc(0, "clip", 0.25)} className="block" style={{ opacity: 0 }}>
-                  com{" "}
-                  <span className="font-script text-[1.55em] leading-[0.6] text-azul">flores</span>
+                  com <em className="enfase">flores</em>
                 </span>
               </h1>
               <p {...sc(0, "rise", 0.4)} className="mt-6 hidden max-w-[34ch] text-[17px] leading-relaxed text-tinta-suave largo:block" style={{ opacity: 0 }}>
-                Buquês montados à mão, um por um, para quem você ama — e entregues com
+                Buquês montados à mão, um por um, em {LOJA.cidade} — e entregues com
                 um cartão escrito do seu jeito.
               </p>
               <div {...sc(0, "rise", 0.55)} className="pointer-events-auto mt-8 hidden flex-wrap items-center gap-3 largo:flex" style={{ opacity: 0 }}>
@@ -64,7 +59,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => jump(1)}
-                  className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-tinta/80 transition hover:text-azul"
+                  className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-tinta/80 transition hover:text-marca"
                 >
                   Conhecer as flores <ArrowDown className="size-4" />
                 </button>
@@ -74,7 +69,7 @@ export default function Hero() {
             {/* o aviso de deslizar fica embaixo do botão: acima dele, caía sobre o pé do buquê */}
             <div {...sc(0, "rise", 0.5)} className="pointer-events-auto absolute inset-x-[6vw] bottom-[max(14px,2svh)] mx-auto max-w-[520px] largo:hidden" style={{ opacity: 0 }}>
               <p className="mb-4 max-w-[34ch] text-[15px] leading-relaxed text-tinta-suave">
-                Buquês montados à mão para quem você ama, com entrega em toda Palmas.
+                Buquês montados à mão para quem você ama, com entrega em {LOJA.areaEntrega}.
               </p>
               <BotaoZap href={whatsappLink(MSG_GERAL)} className="w-full justify-center">
                 <WhatsIcon />
@@ -87,7 +82,7 @@ export default function Hero() {
             </div>
             <p
               {...sc(0, "fade", 0.8)}
-              className="absolute bottom-[4svh] right-[8vw] hidden items-center gap-2 font-script text-[26px] text-azul largo:flex"
+              className="absolute bottom-[4svh] right-[8vw] hidden items-center gap-2 font-script text-[26px] text-marca largo:flex"
               style={{ opacity: 0 }}
             >
               <Seta className="h-8 w-14 -scale-x-100 rotate-[200deg]" />
@@ -98,13 +93,10 @@ export default function Hero() {
           {/* ======================== 1 · as sete flores ===================== */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute left-[6vw] top-[11svh] max-w-[30ch] largo:top-[14svh]">
-              <p {...sc(1, "rise", 0)} className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
-                <span className="text-azul">02</span> — Um de cada
-              </p>
-              <h2 {...sc(1, "clip", 0.1)} className="mt-3 text-[clamp(28px,3.4vw,50px)] font-titulo font-normal leading-[1.1] tracking-[-0.015em]" style={{ opacity: 0 }}>
+              <h2 {...sc(1, "clip", 0.05)} className="text-[clamp(28px,3.4vw,50px)] font-titulo font-normal leading-[1.1] tracking-[-0.015em]" style={{ opacity: 0 }}>
                 Sete flores,
                 <br />
-                sete jeitos de <span className="font-script text-[1.4em] leading-[0.6] text-azul">dizer</span>
+                sete jeitos de <em className="enfase">dizer</em>
               </h2>
               <p {...sc(1, "rise", 0.25)} className="mt-4 hidden text-[15px] leading-relaxed text-tinta-suave largo:block" style={{ opacity: 0 }}>
                 Cada flor tem um recado. Passe o cursor por cima de uma delas — ou toque — para
@@ -138,10 +130,7 @@ export default function Hero() {
           {/* ========================= 2 · feito à mão ======================== */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute inset-x-[6vw] bottom-[6svh] largo:bottom-auto largo:left-auto largo:right-[9vw] largo:top-1/2 largo:w-[38vw] largo:max-w-[520px] largo:-translate-y-1/2">
-              <p {...sc(2, "rise", 0)} className="text-[11px] uppercase tracking-[0.28em] text-tinta-suave" style={{ opacity: 0 }}>
-                <span className="text-azul">03</span> — Sem pressa
-              </p>
-              <h2 {...sc(2, "clip", 0.1)} className="mt-3 text-[clamp(30px,3.8vw,56px)] font-titulo font-normal leading-[1.1] tracking-[-0.015em]" style={{ opacity: 0 }}>
+              <h2 {...sc(2, "clip", 0.05)} className="text-[clamp(30px,3.8vw,56px)] font-titulo font-normal leading-[1.1] tracking-[-0.015em]" style={{ opacity: 0 }}>
                 Montado à mão,
                 <br />
                 <Marca className="visto">na hora</Marca> do seu pedido
@@ -151,8 +140,8 @@ export default function Hero() {
                 ajeita o papel, dá o laço e manda uma foto antes de sair para a entrega.
               </p>
               <ul {...sc(2, "rise", 0.4)} className="mt-6 hidden gap-6 text-[14px] font-semibold largo:flex" style={{ opacity: 0 }}>
-                <li className="flex items-center gap-2"><Truck className="size-4 text-azul" /> Entrega em toda a região</li>
-                <li className="flex items-center gap-2"><PenLine className="size-4 text-azul" /> Cartão escrito à mão</li>
+                <li className="flex items-center gap-2"><Truck className="size-4 text-marca" /> Entrega em {LOJA.areaEntrega}</li>
+                <li className="flex items-center gap-2"><PenLine className="size-4 text-marca" /> Cartão escrito à mão</li>
               </ul>
             </div>
           </div>
@@ -160,7 +149,7 @@ export default function Hero() {
           {/* ============================ 3 · convite ========================= */}
           <div className="quadro pointer-events-none absolute inset-0">
             <div className="absolute inset-x-[6vw] bottom-[7svh] text-center">
-              <p {...sc(3, "fade", 0)} className="font-script text-[clamp(26px,2.6vw,36px)] text-azul" style={{ opacity: 0 }}>
+              <p {...sc(3, "fade", 0)} className="font-script text-[clamp(26px,2.6vw,36px)] text-marca" style={{ opacity: 0 }}>
                 e aí…
               </p>
               <h2 {...sc(3, "clip", 0.1)} className="mx-auto max-w-[20ch] text-balance text-[clamp(30px,4.4vw,64px)] font-titulo font-normal leading-[1.1] tracking-[-0.02em]" style={{ opacity: 0 }}>
@@ -172,7 +161,7 @@ export default function Hero() {
                   Falar com a floricultura
                 </BotaoZap>
                 <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tinta-suave">
-                  <MapPin className="size-4 text-azul" /> {LOJA.endereco.linha2}
+                  <MapPin className="size-4 text-marca" /> {LOJA.endereco.linha2}
                 </span>
               </div>
             </div>
@@ -187,30 +176,30 @@ function CartaoFlor({ id, close }: { id: number; close: () => void }) {
   const f = FLORES[id]
   if (!f) return null
   return (
-    <article className="relative w-[min(330px,calc(100vw-32px))] -rotate-[1.2deg] rounded-[22px] border border-tinta/10 bg-papel p-6 shadow-[0_1px_0_rgba(14,34,51,0.06),0_18px_40px_-18px_rgba(14,34,51,0.35)]">
+    <article className="relative w-[min(330px,calc(100vw-32px))] -rotate-[1.2deg] rounded-[22px] border border-tinta/10 bg-papel p-6 shadow-[0_1px_0_rgba(31,43,36,0.06),0_18px_40px_-18px_rgba(31,43,36,0.35)]">
       {/* fita adesiva */}
-      <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[3deg] rounded-[3px] bg-lima/80" />
+      <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[3deg] rounded-[3px] bg-destaque/85" />
       <button
         type="button"
         onClick={close}
         aria-label="Fechar"
-        className="absolute right-3 top-3 grid size-9 cursor-pointer place-items-center rounded-full text-tinta/50 transition hover:bg-azul-nevoa hover:text-tinta"
+        className="absolute right-3 top-3 grid size-9 cursor-pointer place-items-center rounded-full text-tinta/50 transition hover:bg-marca-nevoa hover:text-tinta"
       >
         <X className="size-4" />
       </button>
       <div className="flex items-center gap-2.5">
         <span className="size-3 rounded-full ring-1 ring-black/10" style={{ background: f.cor }} />
-        <p className="text-[10px] uppercase tracking-[0.24em] text-tinta-suave">{f.cientifico}</p>
+        <p className="text-[12px] italic text-tinta-suave">{f.cientifico}</p>
       </div>
-      <h3 className="mt-1 font-script text-[54px] leading-none text-azul">{f.nome}</h3>
+      <h3 className="mt-2 font-titulo text-[40px] italic leading-none text-marca">{f.nome}</h3>
       <p className="mt-3 text-[14.5px] leading-relaxed text-tinta">{f.significado}</p>
       <dl className="mt-4 space-y-2 border-t border-dashed border-tinta/15 pt-4 text-[13px] leading-snug">
         <div>
-          <dt className="text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Combina com</dt>
+          <dt className="text-[12px] font-semibold text-tinta-suave">Combina com</dt>
           <dd className="mt-0.5 font-semibold">{f.idealPara}</dd>
         </div>
         <div>
-          <dt className="text-[10px] uppercase tracking-[0.2em] text-tinta-suave">Dica de cuidado</dt>
+          <dt className="text-[12px] font-semibold text-tinta-suave">Dica de cuidado</dt>
           <dd className="mt-0.5 text-tinta-suave">{f.cuidado}</dd>
         </div>
       </dl>
@@ -218,7 +207,7 @@ function CartaoFlor({ id, close }: { id: number; close: () => void }) {
         href={whatsappLink("Oi! Quero um buquê com " + f.nome.toLowerCase() + ". Pode me ajudar?")}
         target="_blank"
         rel="noreferrer"
-        className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-lima px-5 text-[14px] font-semibold text-tinta transition hover:bg-[#d4e83e]"
+        className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-marca px-5 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-marca-escura"
       >
         <WhatsIcon className="size-4" />
         Quero com {f.nome.toLowerCase()}

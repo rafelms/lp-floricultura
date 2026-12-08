@@ -1,25 +1,70 @@
 /**
- * Dados do negócio e das flores. Tudo que é texto do cliente mora aqui,
- * assim trocar de floricultura (caso a proposta vá para outra pessoa) é
- * editar só este arquivo.
+ * Dados do cliente. Tudo o que muda de uma floricultura para outra mora aqui:
+ * para entregar a página a um cliente novo, preencha este arquivo e troque as
+ * cores em `src/index.css` (bloco @theme) e em `TEMA`, logo abaixo.
+ *
+ * Os valores atuais são de vitrine: servem para demonstrar o modelo.
  */
 
 export const LOJA = {
-  nome: "Flores & Cia",
-  cidade: "Palmas — TO",
-  whatsapp: "556392849552",
-  whatsappExibicao: "(63) 9284-9552",
+  /** nome como aparece no cabeçalho, no rodapé e nas mensagens */
+  nome: "Sua Floricultura",
+  /** frase curta para o <title> e o rodapé */
+  descricao: "Buquês montados à mão para os momentos que importam.",
+  cidade: "Sua Cidade",
+  uf: "UF",
+  /** bairro da loja e a preposição que ele pede ("no Centro", "na Vila Nova", "em Itaim"):
+   *  aparecem no título da seção "onde estamos" */
+  bairro: "Centro",
+  preposicaoBairro: "no",
+  /** onde a loja entrega, completando a frase "Entrega em …" */
+  areaEntrega: "toda a cidade",
+  horario: "Seg. a sáb., das 8h às 18h",
+
+  /**
+   * WhatsApp só com números: país + DDD + número, ex.: "5511912345678".
+   * Vazio, os botões continuam montando a mensagem do pedido e o WhatsApp
+   * pede ao visitante para escolher o contato.
+   */
+  whatsapp: "",
+  /** como o número aparece escrito na página */
+  whatsappExibicao: "(00) 00000-0000",
+
   endereco: {
-    linha1: "Av. Tocantins, Quadra 03, Lote 16",
-    linha2: "Taquaralto, Palmas — TO",
-    cep: "77064-580",
+    linha1: "Rua das Flores, 123",
+    linha2: "Centro · Sua Cidade — UF",
+    cep: "00000-000",
   },
-  mapsQuery: "Avenida Tocantins Quadra 03 Lote 16 Taquaralto Palmas TO 77064-580",
+  /**
+   * Endereço como se digitaria no Google Maps. Vazio, a página mostra um mapa
+   * ilustrado no lugar do mapa real.
+   */
+  mapsQuery: "",
+
+  /** crédito do rodapé */
+  credito: { nome: "Rafael Menezes", url: "https://rafaelmenezes.dev.br" },
+}
+
+/**
+ * Cores usadas fora do CSS (o buquê 3D é desenhado em WebGL). Mantenha em
+ * sintonia com o @theme de `src/index.css`.
+ */
+export const TEMA = {
+  /** fundo do hero; o buquê é desenhado por cima */
+  papel: "#FBF7F1",
+  /** cor para onde as outras flores "esmaecem" quando uma está em destaque */
+  nevoa: "#F4EAE4",
+  /** papel do embrulho: lado de fora e forro */
+  embrulho: "#E2B4A8",
+  embrulhoForro: "#FBF1EC",
+  /** fita do laço: clara e escura */
+  fita: "#A8324A",
+  fitaEscura: "#74202F",
 }
 
 export const whatsappLink = (mensagem?: string) =>
   "https://wa.me/" +
-  LOJA.whatsapp +
+  LOJA.whatsapp.replace(/\D/g, "") +
   (mensagem ? "?text=" + encodeURIComponent(mensagem) : "")
 
 export type Flor = {

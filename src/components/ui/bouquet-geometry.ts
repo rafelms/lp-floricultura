@@ -7,6 +7,8 @@
  * tipo: 0 cabeça/folha (cresce a partir do pivô), 1 caule, 2 papel do embrulho, 3 laço
  */
 
+import { TEMA } from "@/lib/site"
+
 export type V3 = [number, number, number]
 
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
@@ -627,8 +629,8 @@ export const buildBouquet = (rec: Receita = RECEITA_COMPLETA) => {
   }
 
   // embrulho: cone de papel com pregas, borda ondulada e mais baixa na frente
-  const wrapOut = hex("#0099FF")
-  const wrapIn = hex("#EAF5FF")
+  const wrapOut = hex(TEMA.embrulho)
+  const wrapIn = hex(TEMA.embrulhoForro)
   const wx: Ctx = { id: -1, stagger: 0, piv: [0, -3, 0], kind: 2, phase: 0 }
   const yBot = -2.85
   m.surface(22, 72, (u, v) => {
@@ -649,10 +651,10 @@ export const buildBouquet = (rec: Receita = RECEITA_COMPLETA) => {
     return { p: [Math.cos(a) * rr, y, Math.sin(a) * rr], c: wrapIn }
   }, { ...wx, id: -1 })
 
-  // laço em verde-lima
+  // laço na cor da fita do tema
   const rx: Ctx = { ...wx, kind: 3 }
-  const lime = hex("#E0F354")
-  const limeD = hex("#B9CC2E")
+  const lime = hex(TEMA.fita)
+  const limeD = hex(TEMA.fitaEscura)
   const yTie = -1.75
   const rTie = 0.16 + 1.0 * Math.pow((yTie - yBot) / (-0.15 - yBot), 1.15) + 0.03
   m.surface(2, 48, (u, v) => {

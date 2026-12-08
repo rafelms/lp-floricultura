@@ -116,7 +116,7 @@ void main() {
 `
 
 // Luz de ateliê: uma janela grande no alto à esquerda, um rebote quente por
-// trás e um céu azulado. As pétalas "embrulham" a luz (wrap) e acendem nas
+// trás e um céu claro. As pétalas "embrulham" a luz (wrap) e acendem nas
 // bordas, como papel fino contra a janela.
 export const FRAG = `
 precision highp float;
@@ -135,13 +135,13 @@ void main() {
   bool back = dot(n, v) < 0.0;
   if (back) n = -n;
   vec3 base = v_c;
-  if (back && v_kind > 1.5 && v_kind < 2.5) base = vec3(0.86, 0.93, 1.0);
+  if (back && v_kind > 1.5 && v_kind < 2.5) base = vec3(0.98, 0.93, 0.9);
   vec3 L1 = normalize(vec3(-0.55, 0.85, 0.65));
   vec3 L2 = normalize(vec3(0.75, 0.15, -0.65));
   float wrap = max((dot(n, L1) + 0.5) / 1.5, 0.0);
   float hemi = 0.5 + 0.5 * n.y;
   float fr = pow(1.0 - max(dot(n, v), 0.0), 2.5);
-  vec3 amb = mix(vec3(0.62, 0.58, 0.55), vec3(0.85, 0.92, 1.05), hemi);
+  vec3 amb = mix(vec3(0.62, 0.58, 0.55), vec3(0.93, 0.94, 1.0), hemi);
   vec3 col = base * (0.42 * amb + 0.95 * wrap * vec3(1.0, 0.97, 0.92));
   col += base * max(dot(n, L2), 0.0) * vec3(0.35, 0.3, 0.25);
   col += base * fr * 0.35;
@@ -253,7 +253,7 @@ export function createRenderer(canvas: HTMLCanvasElement, mesh: Malha) {
       const g = gl
       g.viewport(0, 0, canvas.width, canvas.height)
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT)
-      const bg = hexToLinear(q.fade ?? "#EEF6FF")
+      const bg = hexToLinear(q.fade ?? "#F4EAE4")
       g.uniformMatrix4fv(loc.u_vp, false, q.vp)
       g.uniformMatrix4fv(loc.u_model, false, q.model)
       g.uniform2f(loc.u_offset, q.offset?.[0] ?? 0, q.offset?.[1] ?? 0)

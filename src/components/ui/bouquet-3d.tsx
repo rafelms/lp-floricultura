@@ -90,8 +90,8 @@ export default function Bouquet3D({
   nav,
   height = "100svh",
   sceneScroll = 1.15,
-  background = "#FDFDFE",
-  fade = "#EEF6FF",
+  background = "#FBF7F1",
+  fade = "#F4EAE4",
   onFocusChange,
   className = "",
 }: Bouquet3DProps) {
@@ -532,7 +532,7 @@ export default function Bouquet3D({
                 <span
                   className={
                     "block h-px transition-all duration-500 " +
-                    (active === i ? "w-9 bg-azul" : "w-3.5 bg-tinta/40 group-hover:w-6")
+                    (active === i ? "w-9 bg-marca" : "w-3.5 bg-tinta/40 group-hover:w-6")
                   }
                 />
               </button>

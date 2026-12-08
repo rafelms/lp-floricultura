@@ -16,15 +16,15 @@ export function useVisto<T extends HTMLElement>() {
         }),
       { rootMargin: "0px 0px -12% 0px" },
     )
-    el.querySelectorAll(".surge, .marca").forEach((n) => io.observe(n))
+    el.querySelectorAll(".surge, .marca, .caminho").forEach((n) => io.observe(n))
     if (el.classList.contains("surge")) io.observe(el)
     return () => io.disconnect()
   }, [])
   return ref
 }
 
-/** Palavra com traço de marca-texto lima, desenhado como se fosse à mão. */
-export function Marca({ children, cor = "#E0F354", className = "" }: { children: React.ReactNode; cor?: string; className?: string }) {
+/** Palavra com traço de marca-texto, desenhado como se fosse à mão. */
+export function Marca({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <span className={"marca " + className}>
       {children}
@@ -32,7 +32,7 @@ export function Marca({ children, cor = "#E0F354", className = "" }: { children:
         <path
           d="M3 12 C 40 6, 80 15, 120 9 S 180 7, 197 11"
           fill="none"
-          stroke={cor}
+          style={{ stroke: "var(--color-destaque)" }}
           strokeWidth="13"
           strokeLinecap="round"
           pathLength={1}
@@ -52,8 +52,11 @@ export function Seta({ className = "", cor = "currentColor" }: { className?: str
   )
 }
 
-/** A marca da loja: cinco pétalas num traço só. */
-export function Marcador({ size = 30, cor = "#0099FF", miolo = "#E0F354" }: { size?: number; cor?: string; miolo?: string }) {
+/**
+ * Símbolo da loja: cinco pétalas num traço só. Fica no lugar do logo enquanto
+ * o cliente não manda o dele; as cores vêm do tema.
+ */
+export function Marcador({ size = 30, cor = "var(--color-marca)", miolo = "var(--color-destaque-escuro)" }: { size?: number; cor?: string; miolo?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden style={{ flex: "none" }}>
       {[0, 72, 144, 216, 288].map((a) => (
@@ -61,13 +64,13 @@ export function Marcador({ size = 30, cor = "#0099FF", miolo = "#E0F354" }: { si
           key={a}
           d="M20 20 C 22 12, 30 8, 33 12 C 35 15, 31 17, 29 14"
           fill="none"
-          stroke={cor}
+          style={{ stroke: cor }}
           strokeWidth="2.6"
           strokeLinecap="round"
           transform={"rotate(" + a + " 20 20)"}
         />
       ))}
-      <circle cx="20" cy="20" r="3" fill={miolo} />
+      <circle cx="20" cy="20" r="3" style={{ fill: miolo }} />
     </svg>
   )
 }
@@ -80,21 +83,24 @@ export function WhatsIcon({ className = "size-5" }: { className?: string }) {
   )
 }
 
-/** Botão principal: sempre leva ao WhatsApp. */
+/** Botão principal: sempre leva ao WhatsApp com a mensagem do pedido pronta. */
 export function BotaoZap({
   href,
   children,
-  variante = "lima",
+  variante = "cheio",
   className = "",
 }: {
   href: string
   children: React.ReactNode
-  variante?: "lima" | "azul" | "contorno"
+  /** cheio: cor da marca · claro: sobre fundo escuro ou colorido · contorno: secundário */
+  variante?: "cheio" | "claro" | "contorno"
   className?: string
 }) {
   const estilos = {
-    lima: "bg-lima text-tinta hover:bg-[#d4e83e] shadow-[0_2px_0_#b9cc2e]",
-    azul: "bg-azul text-white hover:bg-azul-escuro shadow-[0_2px_0_#0072c2]",
+    cheio:
+      "bg-marca text-white hover:bg-marca-escura shadow-[0_8px_20px_-12px_rgba(132,36,58,0.75)] hover:shadow-[0_14px_28px_-14px_rgba(132,36,58,0.8)]",
+    claro:
+      "bg-papel text-tinta hover:bg-white shadow-[0_8px_20px_-12px_rgba(20,10,10,0.5)] hover:shadow-[0_14px_28px_-14px_rgba(20,10,10,0.55)]",
     contorno: "border border-tinta/25 text-tinta hover:border-tinta/60 hover:bg-white/60",
   }[variante]
   return (
@@ -103,7 +109,7 @@ export function BotaoZap({
       target="_blank"
       rel="noreferrer"
       className={
-        "group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-semibold transition duration-200 ease-organico active:translate-y-px " +
+        "group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-300 ease-organico hover:-translate-y-0.5 active:translate-y-0 active:duration-100 " +
         estilos +
         " " +
         className
